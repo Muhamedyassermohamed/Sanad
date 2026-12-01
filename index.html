@@ -1,0 +1,3895 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سند — خبرة تسهّل مشوارك | منصة التواصل مع الخبراء في المعاملات المصرية</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #15803d;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      direction: rtl;
+      text-align: right;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.75rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 46px;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: #0f766e;
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: #115e59;
+    }
+    .btn-accent {
+      background-color: #d97706;
+      color: #ffffff;
+    }
+    .btn-accent:hover:not(:disabled) {
+      background-color: #b45309;
+    }
+    .btn-outline {
+      background-color: #ffffff;
+      color: #0f766e;
+      border-color: #0f766e;
+    }
+    .btn-outline:hover:not(:disabled) {
+      background-color: #f0fdfa;
+    }
+    .btn-secondary {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #e2e8f0;
+    }
+    .btn-danger {
+      background-color: #fef2f2;
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background-color: #fee2e2;
+    }
+    .btn-success {
+      background-color: #15803d;
+      color: #ffffff;
+    }
+    .btn-success:hover:not(:disabled) {
+      background-color: #166534;
+    }
+    .input-field, .select-field, .textarea-field {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.75rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      min-height: 46px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-field:focus, .select-field:focus, .textarea-field:focus {
+      outline: none;
+      border-color: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-teal { background: #ccfbf1; color: #115e59; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-slate { background: #f1f5f9; color: #334155; }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .grid-cards-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .grid-cards-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .grid-cards-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .step-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #64748b;
+    }
+    .step-pill.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+    .step-pill.done {
+      background: #ccfbf1;
+      color: #115e59;
+      border-color: #99f6e4;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 1rem;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+    .toast-container {
+      position: fixed;
+      bottom: 5rem;
+      left: 1rem;
+      right: 1rem;
+      max-width: 460px;
+      margin: 0 auto;
+      z-index: 120;
+      pointer-events: none;
+    }
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: #ffffff;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-around;
+      padding: 0.4rem 0.25rem;
+      z-index: 80;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+    @media (min-width: 768px) {
+      .mobile-bottom-nav {
+        display: none;
+      }
+    }
+    body {
+      padding-bottom: 4.5rem;
+    }
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 1.5rem;
+      }
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    table.data-table th, table.data-table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: right;
+    }
+    table.data-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Non-Government & Demo Disclosure Banner -->
+  <div class="bg-amber-50 border-b border-amber-200 text-amber-900 px-3 py-2 text-sm" role="region" aria-label="تنبيه قانوني وتجريبي">
+    <div class="app-container flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="badge badge-amber">نسخة تجريبية (Demo MVP)</span>
+        <span>
+          <strong>تنبيه هام:</strong> منصة «<span id="banner-brand-name">سند</span>» هي منصة مستقلة للتواصل مع الخبراء وأصحاب المعاشات <strong>وليست جهة حكومية</strong>. الأسماء والتقييمات وعمليات الدفع بيانات تجريبية للعرض.
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-open-legal-modal" onclick="openLegalSummaryModal()" class="text-xs font-bold underline text-amber-900 hover:text-amber-700 bg-transparent border-0 cursor-pointer">
+          الضوابط القانونية والخصوصية
+        </button>
+        <button type="button" id="btn-reset-demo" onclick="confirmResetDemoData()" class="text-xs font-bold bg-white border border-amber-300 rounded-lg px-2.5 py-1 text-amber-900 hover:bg-amber-100 cursor-pointer">
+          إعادة ضبط البيانات التجريبية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Role Switcher -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="app-container py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="switchRole('customer'); switchCustomerTab('home');" class="flex items-center gap-3 bg-transparent border-0 cursor-pointer p-0 text-right">
+          <div class="w-11 h-11 rounded-xl bg-teal-700 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+            س
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="header-brand-name" class="text-2xl font-extrabold text-teal-800 tracking-tight">سند</span>
+              <span class="badge badge-teal text-xs">مصر</span>
+            </div>
+            <p id="header-brand-tagline" class="text-xs text-slate-600 font-semibold m-0">خبرة تسهّل مشوارك</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Role Switcher (Customer / Retiree Portal / Admin Dashboard) -->
+      <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="tablist" aria-label="تبديل واجهة الاستخدام">
+        <button type="button" id="role-tab-customer" onclick="switchRole('customer')" class="px-3 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer border-0 bg-teal-700 text-white">
+          واجهة المواطن
+        </button>
+        <button type="button" id="role-tab-retiree" onclick="switchRole('retiree')" class="px-3 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer border-0 bg-transparent text-slate-700">
+          بوابة الخبير (<span id="nav-retiree-pending-badge">0</span>)
+        </button>
+        <button type="button" id="role-tab-admin" onclick="switchRole('admin')" class="px-3 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer border-0 bg-transparent text-slate-700">
+          لوحة الإدارة
+        </button>
+      </div>
+    </div>
+
+    <!-- Customer Desktop Sub-Navigation -->
+    <nav id="customer-subnav" class="bg-slate-50 border-t border-slate-200" aria-label="قائمة المواطن">
+      <div class="app-container flex items-center gap-1 overflow-x-auto py-1.5">
+        <button type="button" id="cust-nav-home" onclick="switchCustomerTab('home')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold cursor-pointer border-0 bg-teal-700 text-white">
+          الرئيسية
+        </button>
+        <button type="button" id="cust-nav-services" onclick="switchCustomerTab('services')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold cursor-pointer border-0 bg-transparent text-slate-700">
+          المجالات والجهات
+        </button>
+        <button type="button" id="cust-nav-retirees" onclick="switchCustomerTab('retirees')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold cursor-pointer border-0 bg-transparent text-slate-700">
+          الخبراء المتخصصون
+        </button>
+        <button type="button" id="cust-nav-booking" onclick="switchCustomerTab('booking')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold cursor-pointer border-0 bg-transparent text-slate-700">
+          حجز جلسة مع خبير
+        </button>
+        <button type="button" id="cust-nav-dashboard" onclick="switchCustomerTab('dashboard')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold cursor-pointer border-0 bg-transparent text-slate-700">
+          حجوزاتي والدعم (<span id="cust-bookings-count">0</span>)
+        </button>
+        <button type="button" id="cust-nav-legal" onclick="switchCustomerTab('legal')" class="px-3.5 py-1.5 rounded-lg text-sm font-bold cursor-pointer border-0 bg-transparent text-slate-700">
+          الثقة والشروط القانونية
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <div id="role-demo-notice" class="bg-red-50 border-b border-red-200 text-red-900 px-3 py-2 text-xs font-bold" style="display:none" role="note">⚠️ وضع العرض التجريبي: تبديل الدور (خبير / إدارة) مفتوح بلا تسجيل دخول للتجربة فقط، وكل الحسابات والخبراء والحجوزات تجريبية. الإنتاج يتطلب تسجيل دخول وصلاحيات من الخادم.</div>
+
+  <main id="app-main" class="app-container py-6">
+    <!-- Dynamically populated by renderApp() -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-8 text-sm text-slate-600">
+    <div class="app-container flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <div class="font-extrabold text-slate-900 text-base mb-1">
+          منصة <span id="footer-brand-name">سند</span> — <span id="footer-brand-tagline">خبرة تسهّل مشوارك</span>
+        </div>
+        <p class="m-0 max-w-2xl text-xs leading-relaxed text-slate-600">
+          منصة مصرية مستقلة لربط المواطنين بخبراء وأصحاب معاشات ذوي خبرة عملية سابقة في المصالح والجهات المختلفة للحصول على التوجيه والفهم والمساعدة. المنصة لا تمثل أي جهة حكومية، ولا تضمن نتائج القرارات الرسمية، ولا تقبل أي ممارسات تخالف القوانين المنظمة.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="openJoinRetireeModal()" class="btn btn-outline text-xs py-2 px-3">
+          انضم كخبير (لأصحاب المعاشات)
+        </button>
+        <button type="button" onclick="openComplaintModal('')" class="btn btn-secondary text-xs py-2 px-3">
+          تقديم شكوى أو مقترح
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation (Customer Mode) -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="التنقل السريع للموبايل">
+    <button type="button" id="mob-nav-home" onclick="switchRole('customer'); switchCustomerTab('home')" class="flex flex-col items-center justify-center py-1 px-2 text-xs font-bold border-0 bg-transparent text-teal-700 cursor-pointer">
+      <span>🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" id="mob-nav-services" onclick="switchRole('customer'); switchCustomerTab('services')" class="flex flex-col items-center justify-center py-1 px-2 text-xs font-bold border-0 bg-transparent text-slate-600 cursor-pointer">
+      <span>🏛️</span>
+      <span>المجالات</span>
+    </button>
+    <button type="button" id="mob-nav-booking" onclick="startJourneyFromHome()" class="flex flex-col items-center justify-center py-1 px-3 text-xs font-extrabold border-0 bg-teal-700 text-white rounded-xl cursor-pointer">
+      <span>✨</span>
+      <span>تواصل مع خبير</span>
+    </button>
+    <button type="button" id="mob-nav-retirees" onclick="switchRole('customer'); switchCustomerTab('retirees')" class="flex flex-col items-center justify-center py-1 px-2 text-xs font-bold border-0 bg-transparent text-slate-600 cursor-pointer">
+      <span>👥</span>
+      <span>الخبراء</span>
+    </button>
+    <button type="button" id="mob-nav-dashboard" onclick="switchRole('customer'); switchCustomerTab('dashboard')" class="flex flex-col items-center justify-center py-1 px-2 text-xs font-bold border-0 bg-transparent text-slate-600 cursor-pointer">
+      <span>🗓️</span>
+      <span>حجوزاتي</span>
+    </button>
+  </nav>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-root" class="hidden"></div>
+
+  <script>
+    // =========================================================================
+    // 1. BRAND CONFIGURATION
+    // =========================================================================
+    const DEFAULT_BRAND_CONFIG = {
+      name: 'سند',
+      tagline: 'خبرة تسهّل مشوارك',
+      valueProposition: 'عندك استفسار أو موضوع في مصلحة حكومية ومش عارف تبدأ منين؟ اتكلم مع خبير اشتغل فيها سنوات طويلة يفهمك موقفك ويوجهك صح.',
+      supportPhone: '19XXX (رقم تجريبي للعرض)',
+      storageKey: 'sanad_mvp_state_v2'
+    };
+
+    // =========================================================================
+    // 2. INITIAL SAMPLE DATASET (Expert-Connection Focus — No Gov Checklists)
+    // =========================================================================
+    function getTodayISODate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getInitialState() {
+      return {
+        brand: {
+          name: DEFAULT_BRAND_CONFIG.name,
+          tagline: DEFAULT_BRAND_CONFIG.tagline,
+          valueProposition: DEFAULT_BRAND_CONFIG.valueProposition
+        },
+        config: {
+          commissionRate: 15,
+          currency: 'ج.م'
+        },
+        ui: {
+          role: 'customer',
+          customerTab: 'home',
+          retireeTab: 'requests',
+          adminTab: 'overview',
+          activeRetireeId: 'ret-1',
+          homeSearchQuery: '',
+          serviceFilterCategory: 'cat-civil',
+          serviceSelectedProcedureId: 'proc-civil-1',
+          serviceSelectedGov: 'القاهرة',
+          serviceSelectedMode: 'remote',
+          retireeFilterCategory: 'all',
+          retireeFilterGov: 'all',
+          adminBookingStatusFilter: 'all',
+          adminBookingGovFilter: 'all',
+          adminBookingSearch: ''
+        },
+        bookingDraft: {
+          step: 1,
+          categoryId: 'cat-civil',
+          procedureId: 'proc-civil-1',
+          customProcedureDescription: '',
+          governorate: 'القاهرة',
+          assistanceMode: 'remote',
+          retireeId: 'ret-1',
+          date: getTodayISODate(),
+          timeSlot: '09:00 صباحاً - 12:00 ظهراً',
+          meetingNotes: 'مكالمة هاتفية أو واتساب لمناقشة استفسارك',
+          customerName: '',
+          customerPhone: '',
+          legalAckChecked: false,
+          paymentMethod: 'cash',
+          policyAgreed: false,
+          confirmedBookingRef: null
+        },
+        governorates: [
+          { id: 'gov-cairo', name: 'القاهرة', active: true, areas: 'مصر الجديدة، مدينة نصر، المعادي، وسط البلد، العباسية، شبرا' },
+          { id: 'gov-giza', name: 'الجيزة', active: true, areas: 'الدقي، المهندسين، الهرم، فيصل، 6 أكتوبر، الشيخ زايد' },
+          { id: 'gov-alex', name: 'الإسكندرية', active: true, areas: 'سموحة، سيدي جابر، محطة الرمل، المنتزه، محرم بك' },
+          { id: 'gov-qalyubia', name: 'القليوبية', active: true, areas: 'بنها، شبرا الخيمة، القناطر، قليوب' },
+          { id: 'gov-dakahlia', name: 'الدقهلية', active: true, areas: 'المنصورة، طلخا، ميت غمر' },
+          { id: 'gov-sharqia', name: 'الشرقية', active: true, areas: 'الزقازيق، العاشر من رمضان، بلبيس' },
+          { id: 'gov-gharbia', name: 'الغربية', active: false, areas: 'طنطا، المحلة الكبرى (قريباً)' }
+        ],
+        categories: [
+          {
+            id: 'cat-civil',
+            name: 'الأحوال المدنية (السجل المدني)',
+            icon: '🪪',
+            shortDesc: 'عندك استفسار بخصوص بطاقة الرقم القومي، شهادة ميلاد، قيد عائلي، أو تعديل بيانات؟ تواصل مع خبير لديه خبرة سابقة في الأحوال المدنية ليساعدك على فهم موقفك وتوجيهك للطريق المناسب.',
+            expertHelpSummary: 'فهم موقفك قبل التوجه للسجل المدني، معرفة مسار التعامل الصحيح، أو حجز مرافقة حضورية مع خبير متقاعد.',
+            badge: 'الأكثر طلباً'
+          },
+          {
+            id: 'cat-traffic',
+            name: 'المرور',
+            icon: '🚗',
+            shortDesc: 'عندك استفسار بخصوص تجديد رخصة سيارة أو قيادة، نقل ملكية، فحص فني، أو مخالفات؟ تواصل مع خبير لديه خبرة سابقة في وحدات المرور يوضح لك الصورة ويساعدك.',
+            expertHelpSummary: 'توضيح مسار التعامل مع وحدة المرور، الإجابة على استفساراتك الخاصة بحالتك، أو مرافقتك ميدانياً.',
+            badge: 'مرافقة متاحة'
+          },
+          {
+            id: 'cat-notary',
+            name: 'الشهر العقاري',
+            icon: '📜',
+            shortDesc: 'عندك استفسار بخصوص تسجيل عقار، عقد، توكيل، أو إجراء متعلق بالشهر العقاري؟ تواصل مع خبير لديه خبرة سابقة في الشهر العقاري ليساعدك على فهم موقفك ويوجهك للطريق المناسب.',
+            expertHelpSummary: 'مناقشة نوع التوكيل أو التوثيق المناسب لموقفك، وتوجيهك للفرع المختص والطريقة السليمة للتعامل.',
+            badge: 'خبرة متخصصة'
+          },
+          {
+            id: 'cat-passports',
+            name: 'الجوازات',
+            icon: '✈️',
+            shortDesc: 'عندك استفسار بخصوص استخراج أو تجديد جواز سفر أو موقف تجنيدي أو سفر؟ تواصل مع خبير لديه خبرة سابقة في الجوازات يرشدك بوضوح.',
+            expertHelpSummary: 'فهم المتطلبات المرتبطة بحالتك وتحديد جهة الاختصاص قبل التوجه لمصلحة الجوازات.',
+            badge: 'توجيه مباشر'
+          },
+          {
+            id: 'cat-auth',
+            name: 'خدمات التوثيق والتصديقات',
+            icon: '🏛️',
+            shortDesc: 'عندك استفسار بخصوص تصديق شهادات دراسية أو مستندات رسمية أو مكاتب تصديقات الخارجية؟ تواصل مع خبير يوضح لك تسلسل الجهات المختصة.',
+            expertHelpSummary: 'تحديد الجهات التي تحتاج للمرور عليها بالترتيب الصحيح دون إهدار وقتك.',
+            badge: 'توفير الوقت'
+          },
+          {
+            id: 'cat-insurance',
+            name: 'التأمينات والمعاشات',
+            icon: '💳',
+            shortDesc: 'عندك استفسار بخصوص الرقم التأميني، مدد الاشتراك، تسوية معاش، أو ملف تأميني؟ تواصل مع خبير لديه خبرة سابقة في التأمينات والمعاشات.',
+            expertHelpSummary: 'مساعدتك في فهم وضعك التأميني وتحديد المكتب المختص وكيفية عرض طلبك.',
+            badge: 'خدمات اجتماعية'
+          },
+          {
+            id: 'cat-utilities',
+            name: 'المرافق والخدمات المحلية',
+            icon: '🏠',
+            shortDesc: 'عندك موضوع متعلق بعدادات الكهرباء أو المياه أو الغاز أو شكاوى الفواتير؟ تواصل مع خبير يفهم آلية العمل داخل شركات المرافق.',
+            expertHelpSummary: 'توجيهك للإدارة المختصة وكيفية تقديم طلبك أو متابعته بشكل سليم.',
+            badge: 'حسب الجهة'
+          },
+          {
+            id: 'cat-localgov',
+            name: 'المحليات والتراخيص',
+            icon: '🏢',
+            shortDesc: 'عندك استفسار بخصوص تراخيص، تصالح، أو طلبات داخل الحي أو الوحدة المحلية؟ تواصل مع خبير عمل بالمحليات يساعدك على فهم موقفك.',
+            expertHelpSummary: 'فهم اختصاصات الحي والوحدة المحلية وتوجيهك للمسار الإداري المناسب لحالتك.',
+            badge: 'حسب المحافظة'
+          },
+          {
+            id: 'cat-religious',
+            name: 'الإرشاد الديني',
+            icon: '🕌',
+            shortDesc: 'تبحث عن جلسة استماع وإرشاد ديني عام في جو من الخصوصية والاحترام؟ تواصل مع مختص في الإرشاد الديني (تتوفر جلسات مجانية أو بأجر رمزي).',
+            expertHelpSummary: 'جلسات استماع وإرشاد ديني عام وتوجيه أخلاقي واجتماعي بخصوصية تامة.',
+            badge: 'جلسات مجانية متاحة'
+          },
+          {
+            id: 'cat-agriculture',
+            name: 'القطاع الزراعي',
+            icon: '🌾',
+            shortDesc: 'عندك استفسار بخصوص الحيازات الزراعية، الجمعيات، أو التعاملات الإدارية الزراعية؟ تواصل مع خبير لديه خبرة سابقة في مديريات الزراعة.',
+            expertHelpSummary: 'توجيهك للجمعية أو الإدارة الزراعية المختصة وفهم آلية التعامل الإداري.',
+            badge: 'إرشاد متخصص'
+          },
+          {
+            id: 'cat-industry',
+            name: 'القطاع الصناعي',
+            icon: '🏭',
+            shortDesc: 'عندك استفسار حول الجهات والتراخيص الإدارية المرتبطة بالأنشطة الصناعية؟ تواصل مع خبير لديه خبرة سابقة في التنمية الصناعية.',
+            expertHelpSummary: 'توضيح الجهات المعنية بنشاطك وتوجيهك لكيفية البدء والتواصل معها.',
+            badge: 'توجيه إداري'
+          },
+          {
+            id: 'cat-smallprojects',
+            name: 'المشروعات الصغيرة',
+            icon: '🧰',
+            shortDesc: 'بتفكر تبدأ مشروع صغير ومحتاج تفهم الجهات والتراخيص المطلوبة؟ تواصل مع خبير لديه خبرة في دعم وتأسيس المشروعات الصغيرة.',
+            expertHelpSummary: 'جلسة توجيه أولية لفهم الجهات المرتبطة بنشاطك وترتيب أولوياتك.',
+            badge: 'لرواد الأعمال'
+          },
+          {
+            id: 'cat-other',
+            name: 'جهات ومصالح أخرى',
+            icon: '🗂️',
+            shortDesc: 'عندك موضوع أو استفسار في جهة أخرى ومحتاج حد عنده خبرة إدارية يوجهك؟ اكتب استفسارك وتواصل مع خبير مناسب.',
+            expertHelpSummary: 'مناقشة حالتك الخاصة وتوجيهك للجهة المختصة وطريقة التعامل معها.',
+            badge: 'استفسار عام'
+          }
+        ],
+        procedures: [
+          {
+            id: 'proc-civil-1',
+            categoryId: 'cat-civil',
+            title: 'جلسة توجيه ومساعدة في شؤون الأحوال المدنية',
+            explanation: 'تواصل مع خبير لديه خبرة سابقة في السجل المدني لمناقشة استفسارك حول البطاقة الشخصية أو القيد العائلي أو الوثائق، وفهم الموقف الصحيح قبل التوجه للجهة.',
+            duration: 'جلسة ٣٠ - ٤٥ دقيقة (أو مرافقة ميدانية حسب الاتفاق)',
+            indicativePriceInPerson: 250,
+            indicativePriceRemote: 100,
+            isCustomQuote: false,
+            officialGovFeeNote: 'أي رسوم حكومية رسمية تُسدد مباشرة من المواطن في خزينة الجهة المختصة.',
+            thirdPartyNote: 'لا توجد أي مصروفات إضافية مخفية.'
+          },
+          {
+            id: 'proc-traffic-1',
+            categoryId: 'cat-traffic',
+            title: 'جلسة توجيه ومساعدة في شؤون المرور والتراخيص',
+            explanation: 'تواصل مع خبير عمل بوحدات المرور لمناقشة موقف رخصتك أو سيارتك، وفهم مسار التعامل داخل الوحدة أو حجز مرافقة ميدانية.',
+            duration: 'جلسة ٣٠ - ٤٥ دقيقة (أو مرافقة ميدانية)',
+            indicativePriceInPerson: 380,
+            indicativePriceRemote: 150,
+            isCustomQuote: false,
+            officialGovFeeNote: 'الضرائب والرسوم المرورية تُسدد رسمياً في وحدة المرور مباشرة.',
+            thirdPartyNote: 'أتعاب المنصة مقابل وقت وخبرة المستشار فقط.'
+          },
+          {
+            id: 'proc-notary-1',
+            categoryId: 'cat-notary',
+            title: 'جلسة توجيه ومساعدة في شؤون الشهر العقاري والتوكيلات',
+            explanation: 'تواصل مع خبير لديه خبرة سابقة في الشهر العقاري لمناقشة موضوع التوكيل أو العقد أو التسجيل، وفهم الاختصاص والطريقة المناسبة لحالتك.',
+            duration: 'جلسة ٣٠ - ٤٥ دقيقة (أو مرافقة ميدانية)',
+            indicativePriceInPerson: 300,
+            indicativePriceRemote: 130,
+            isCustomQuote: false,
+            officialGovFeeNote: 'رسوم التوثيق الرسمية تُسدد بخزينة الشهر العقاري مباشرة.',
+            thirdPartyNote: 'أتعاب المنصة مقابل التوجيه والمرافقة فقط.'
+          },
+          {
+            id: 'proc-passports-1',
+            categoryId: 'cat-passports',
+            title: 'جلسة توجيه ومساعدة في شؤون الجوازات والسفر',
+            explanation: 'تواصل مع خبير عمل بالجوازات والهجرة لمناقشة استفسارك حول استخراج أو تجديد جواز السفر وتحديد المكتب المختص بحالتك.',
+            duration: 'جلسة ٣٠ - ٤٥ دقيقة (أو مرافقة ميدانية)',
+            indicativePriceInPerson: 320,
+            indicativePriceRemote: 140,
+            isCustomQuote: false,
+            officialGovFeeNote: 'الرسوم الرسمية تُسدد حصرياً في خزينة مصلحة الجوازات.',
+            thirdPartyNote: 'أتعاب المنصة مقابل الإرشاد والمساعدة فقط.'
+          },
+          {
+            id: 'proc-auth-1',
+            categoryId: 'cat-auth',
+            title: 'جلسة توجيه في خدمات التوثيق وتصديقات الخارجية',
+            explanation: 'تواصل مع خبير لتوضيح تسلسل الجهات المطلوبة لتصديق شهاداتك أو مستنداتك قبل التوجه لمكتب التصديقات.',
+            duration: 'جلسة ٣٠ - ٤٥ دقيقة',
+            indicativePriceInPerson: 270,
+            indicativePriceRemote: 110,
+            isCustomQuote: false,
+            officialGovFeeNote: 'رسوم الطوابع الرسمية تُسدد مباشرة في مكتب التصديقات.',
+            thirdPartyNote: 'أتعاب المنصة مقابل التوجيه فقط.'
+          },
+          {
+            id: 'proc-insurance-1',
+            categoryId: 'cat-insurance',
+            title: 'جلسة توجيه ومساعدة في التأمينات والمعاشات',
+            explanation: 'تواصل مع خبير لديه خبرة سابقة في التأمينات الاجتماعية لمناقشة استفسارك حول المعاش أو مدد الاشتراك وتحديد المكتب المختص.',
+            duration: 'جلسة ٣٠ - ٤٥ دقيقة',
+            indicativePriceInPerson: 250,
+            indicativePriceRemote: 100,
+            isCustomQuote: false,
+            officialGovFeeNote: 'لا توجد رسوم حكومية للاستعلام؛ أي مستحقات رسمية تُسدد للهيئة مباشرة.',
+            thirdPartyNote: 'أتعاب المنصة مقابل وقت وخبرة المستشار.'
+          },
+          {
+            id: 'proc-utilities-1',
+            categoryId: 'cat-utilities',
+            title: 'جلسة توجيه في شؤون المرافق والخدمات المحلية',
+            explanation: 'تواصل مع خبير لفهم جهة الاختصاص وكيفية تقديم طلب أو متابعة شكوى في شركات الكهرباء أو المياه أو الغاز.',
+            duration: 'جلسة ٣٠ - ٤٥ دقيقة',
+            indicativePriceInPerson: 250,
+            indicativePriceRemote: 100,
+            isCustomQuote: false,
+            officialGovFeeNote: 'رسوم المرافق تُسدد للشركة المختصة مباشرة.',
+            thirdPartyNote: 'أتعاب المنصة مقابل التوجيه فقط.'
+          },
+          {
+            id: 'proc-localgov-1',
+            categoryId: 'cat-localgov',
+            title: 'جلسة توجيه في شؤون المحليات والأحياء والتراخيص',
+            explanation: 'تواصل مع خبير عمل بالمحليات لمناقشة طلبك أو استفسارك وفهم مسار التعامل داخل الحي أو الوحدة المحلية.',
+            duration: 'جلسة ٣٠ - ٤٥ دقيقة',
+            indicativePriceInPerson: 300,
+            indicativePriceRemote: 150,
+            isCustomQuote: true,
+            officialGovFeeNote: 'الرسوم الرسمية تُسدد مباشرة في خزينة الحي أو المركز التكنولوجي.',
+            thirdPartyNote: 'أتعاب المنصة مقابل التوجيه الإداري فقط.'
+          },
+          {
+            id: 'proc-religious-1',
+            categoryId: 'cat-religious',
+            title: 'جلسة استماع وإرشاد ديني عام (مجانية / رمزية)',
+            explanation: 'جلسة اختيارية للاستماع والإرشاد الديني العام في إطار من الخصوصية والاحترام المتبادل (ليست فتوى رسمية ملزمة).',
+            duration: '٣٠ - ٤٥ دقيقة عن بُعد',
+            indicativePriceInPerson: 0,
+            indicativePriceRemote: 0,
+            isCustomQuote: false,
+            officialGovFeeNote: 'لا توجد أي رسوم حكومية مرتبطة بهذه الجلسة.',
+            thirdPartyNote: 'جلسات الإرشاد الديني متاحة مجاناً في هذا النموذج.'
+          },
+          {
+            id: 'proc-agriculture-1',
+            categoryId: 'cat-agriculture',
+            title: 'جلسة توجيه في المعاملات الإدارية الزراعية',
+            explanation: 'تواصل مع خبير لديه خبرة سابقة في مديريات الزراعة لتوجيهك للجمعية أو الإدارة المختصة بموضوعك.',
+            duration: 'جلسة ٣٠ - ٤٥ دقيقة',
+            indicativePriceInPerson: 250,
+            indicativePriceRemote: 100,
+            isCustomQuote: true,
+            officialGovFeeNote: 'أي رسوم رسمية تُسدد للجهة الزراعية المختصة.',
+            thirdPartyNote: 'أتعاب المنصة مقابل التوجيه فقط.'
+          },
+          {
+            id: 'proc-industry-1',
+            categoryId: 'cat-industry',
+            title: 'جلسة توجيه إداري في شؤون القطاع الصناعي',
+            explanation: 'تواصل مع خبير لفهم الجهات الإدارية المرتبطة بنشاطك الصناعي وكيفية بدء التواصل معها.',
+            duration: 'جلسة ٤٥ دقيقة',
+            indicativePriceInPerson: 300,
+            indicativePriceRemote: 150,
+            isCustomQuote: true,
+            officialGovFeeNote: 'الرسوم الرسمية تُسدد للجهات المختصة مباشرة.',
+            thirdPartyNote: 'أتعاب المنصة مقابل التوجيه الإداري فقط.'
+          },
+          {
+            id: 'proc-smallprojects-1',
+            categoryId: 'cat-smallprojects',
+            title: 'جلسة توجيه أولية لبدء مشروع صغير',
+            explanation: 'تواصل مع خبير لمساعدتك في تحديد الجهات التي ستتعامل معها عند تأسيس مشروعك الصغير وترتيب خطواتك.',
+            duration: 'جلسة ٤٥ - ٦٠ دقيقة',
+            indicativePriceInPerson: 300,
+            indicativePriceRemote: 150,
+            isCustomQuote: true,
+            officialGovFeeNote: 'رسوم التسجيل أو التراخيص تُسدد للجهات الرسمية مباشرة.',
+            thirdPartyNote: 'أتعاب المنصة مقابل الجلسة الاستشارية فقط.'
+          },
+          {
+            id: 'proc-other-1',
+            categoryId: 'cat-other',
+            title: 'استشارة عامة مع خبير إداري',
+            explanation: 'اشرح استفسارك أو مشكلتك باختصار، وسيقوم الخبير بمناقشة موقفك وتوجيهك للجهة المختصة والطريقة السليمة للتعامل.',
+            duration: 'جلسة ٣٠ - ٤٥ دقيقة',
+            indicativePriceInPerson: 250,
+            indicativePriceRemote: 100,
+            isCustomQuote: true,
+            officialGovFeeNote: 'جميع الرسوم الحكومية الرسمية تُسدد في خزينة الجهة المختصة.',
+            thirdPartyNote: 'أتعاب المنصة مقابل وقت وخبرة المستشار فقط.'
+          }
+        ],
+        retirees: [
+          {
+            id: 'ret-1',
+            name: 'أ. محمود عبد الرحمن السيد',
+            age: 63,
+            formerRole: 'مدير إداري سابق بالأحوال المدنية (بالمعاش)',
+            yearsExp: 32,
+            bio: 'خبرة ٣٢ عاماً في العمل بالأحوال المدنية. أساعدك تفهم موقفك بوضوح وتعرف المكتب المختص والطريقة الصح للتعامل قبل ما تتحرك من بيتك.',
+            categoryId: 'cat-civil',
+            categories: ['cat-civil'],
+            governorates: ['القاهرة', 'الجيزة'],
+            districts: 'العباسية، مصر الجديدة، مدينة نصر، وسط البلد، الدقي',
+            priceInPerson: 250,
+            priceRemote: 100,
+            rating: 4.9,
+            reviewsCount: 24,
+            completedCount: 38,
+            availableDays: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'],
+            timeSlots: ['08:30 صباحاً - 11:30 صباحاً', '09:00 صباحاً - 12:00 ظهراً', '12:00 ظهراً - 02:30 عصراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          },
+          {
+            id: 'ret-2',
+            name: 'أ. سلوى حسن الشافعي',
+            age: 61,
+            formerRole: 'باحثة توثيق سابقة بالشهر العقاري (بالمعاش)',
+            yearsExp: 28,
+            bio: 'خبرة ٢٨ عاماً في الشهر العقاري والتوثيق. أساعدك تفهم نوع التوكيل أو المعاملة المناسبة لحالتك وتختار الفرع المختص بدون حيرة.',
+            categoryId: 'cat-notary',
+            categories: ['cat-notary'],
+            governorates: ['الجيزة', 'القاهرة'],
+            districts: 'الدقي، المهندسين، الهرم، 6 أكتوبر، المعادي',
+            priceInPerson: 300,
+            priceRemote: 130,
+            rating: 4.8,
+            reviewsCount: 19,
+            completedCount: 29,
+            availableDays: ['الأحد', 'الثلاثاء', 'الأربعاء', 'الخميس'],
+            timeSlots: ['09:00 صباحاً - 12:00 ظهراً', '11:00 صباحاً - 02:00 ظهراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          },
+          {
+            id: 'ret-3',
+            name: 'أ. كمال الدين فاروق علي',
+            age: 64,
+            formerRole: 'مراجع إداري سابق بوحدات المرور (بالمعاش)',
+            yearsExp: 30,
+            bio: 'خبرة ٣٠ عاماً في وحدات المرور. أجاوب على استفساراتك حول التراخيص أو نقل الملكية، أو أرافقك حضورياً لتسهيل التعامل داخل الوحدة.',
+            categoryId: 'cat-traffic',
+            categories: ['cat-traffic'],
+            governorates: ['القاهرة', 'الإسكندرية'],
+            districts: 'مدينة نصر، القطامية، سموحة، أبيس، سيدي جابر',
+            priceInPerson: 380,
+            priceRemote: 150,
+            rating: 4.9,
+            reviewsCount: 31,
+            completedCount: 45,
+            availableDays: ['السبت', 'الأحد', 'الإثنين', 'الأربعاء'],
+            timeSlots: ['08:00 صباحاً - 11:00 صباحاً', '09:00 صباحاً - 12:00 ظهراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          },
+          {
+            id: 'ret-4',
+            name: 'أ. نادية لطفي المنياوي',
+            age: 62,
+            formerRole: 'مفتشة شؤون إدارية سابقة بالتأمينات والمعاشات (بالمعاش)',
+            yearsExp: 29,
+            bio: 'خبرة ٢٩ عاماً في التأمينات الاجتماعية والمعاشات. أساعدك تفهم وضعك التأميني وتتوجه للمكتب المختص بالطريقة الصحيحة.',
+            categoryId: 'cat-insurance',
+            categories: ['cat-insurance'],
+            governorates: ['القاهرة', 'القليوبية'],
+            districts: 'شبرا، روض الفرج، بنها، القناطر الخيرية',
+            priceInPerson: 240,
+            priceRemote: 100,
+            rating: 4.7,
+            reviewsCount: 15,
+            completedCount: 22,
+            availableDays: ['الأحد', 'الإثنين', 'الثلاثاء', 'الخميس'],
+            timeSlots: ['09:00 صباحاً - 12:00 ظهراً', '11:30 صباحاً - 02:00 ظهراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          },
+          {
+            id: 'ret-5',
+            name: 'أ. إبراهيم الدسوقي علام',
+            age: 65,
+            formerRole: 'كبير باحثين إداريين سابق بالأحوال المدنية — الدلتا',
+            yearsExp: 34,
+            bio: 'خبرة ٣٤ عاماً في الأحوال المدنية بمحافظتي الدقهلية والشرقية. هدفنا نساعد المواطنين يفهموا إجراءاتهم بوضوح وباحترام للقانون.',
+            categoryId: 'cat-civil',
+            categories: ['cat-civil'],
+            governorates: ['الدقهلية', 'الشرقية'],
+            districts: 'المنصورة، طلخا، الزقازيق، العاشر من رمضان',
+            priceInPerson: 230,
+            priceRemote: 90,
+            rating: 4.9,
+            reviewsCount: 21,
+            completedCount: 33,
+            availableDays: ['الأحد', 'الإثنين', 'الأربعاء', 'الخميس'],
+            timeSlots: ['08:30 صباحاً - 11:30 صباحاً', '10:00 صباحاً - 01:00 ظهراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          },
+          {
+            id: 'ret-d-passports',
+            name: 'أ. سامي عبد الحميد (تجريبي)',
+            age: 63,
+            formerRole: 'مدير إدارة سابق بالجوازات والهجرة (بالمعاش)',
+            yearsExp: 31,
+            bio: 'خبرة في التعاملات الإدارية بمصلحة الجوازات والهجرة وتوجيه المواطنين للمكتب المختص حسب حالتهم.',
+            categoryId: 'cat-passports',
+            categories: ['cat-passports'],
+            governorates: ['القاهرة', 'الجيزة'],
+            districts: 'القاهرة الكبرى',
+            priceInPerson: 320,
+            priceRemote: 140,
+            rating: 4.8,
+            reviewsCount: 12,
+            completedCount: 18,
+            availableDays: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء'],
+            timeSlots: ['09:00 صباحاً - 12:00 ظهراً', '12:00 ظهراً - 02:30 عصراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          },
+          {
+            id: 'ret-d-auth',
+            name: 'أ. عادل مصطفى كمال (تجريبي)',
+            age: 62,
+            formerRole: 'مدير إداري سابق بمكاتب التوثيق والتصديقات (بالمعاش)',
+            yearsExp: 27,
+            bio: 'خبرة في تسلسل الاعتمادات والتصديقات للمستندات والشهادات الدراسية وتوجيه المواطنين للجهة الصحيحة.',
+            categoryId: 'cat-auth',
+            categories: ['cat-auth'],
+            governorates: ['القاهرة', 'الجيزة', 'الإسكندرية'],
+            districts: 'وسط البلد، الدقي، سموحة',
+            priceInPerson: 270,
+            priceRemote: 110,
+            rating: 4.8,
+            reviewsCount: 14,
+            completedCount: 20,
+            availableDays: ['الأحد', 'الثلاثاء', 'الخميس'],
+            timeSlots: ['09:00 صباحاً - 12:00 ظهراً', '12:00 ظهراً - 02:30 عصراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          },
+          {
+            id: 'ret-d-utilities',
+            name: 'أ. فتحي رمضان (تجريبي)',
+            age: 64,
+            formerRole: 'رئيس قسم سابق بشركة مرافق وخدمات (بالمعاش)',
+            yearsExp: 29,
+            bio: 'خبرة في طلبات العدادات والمرافق والشكاوى الإدارية وكيفية متابعتها داخل الإدارات المختصة.',
+            categoryId: 'cat-utilities',
+            categories: ['cat-utilities'],
+            governorates: ['القاهرة', 'الجيزة'],
+            districts: 'القاهرة الكبرى',
+            priceInPerson: 250,
+            priceRemote: 100,
+            rating: 4.7,
+            reviewsCount: 9,
+            completedCount: 14,
+            availableDays: ['الأحد', 'الإثنين', 'الأربعاء'],
+            timeSlots: ['09:00 صباحاً - 12:00 ظهراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          },
+          {
+            id: 'ret-d-religious',
+            name: 'أ. عبد الرحيم الشاذلي (تجريبي)',
+            age: 65,
+            formerRole: 'إمام وخطيب وموجه ديني سابق (بالمعاش)',
+            yearsExp: 34,
+            bio: 'جلسات استماع وإرشاد ديني عام وتوجيه أسري بخصوصية واحترام (متاحة مجاناً).',
+            categoryId: 'cat-religious',
+            categories: ['cat-religious'],
+            governorates: ['القاهرة', 'الجيزة', 'الإسكندرية'],
+            districts: 'جميع المحافظات (عن بُعد)',
+            priceInPerson: 0,
+            priceRemote: 0,
+            rating: 5.0,
+            reviewsCount: 16,
+            completedCount: 25,
+            availableDays: ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'],
+            timeSlots: ['09:00 صباحاً - 12:00 ظهراً', '12:00 ظهراً - 02:30 عصراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          },
+          {
+            id: 'ret-d-agriculture',
+            name: 'م. جمال الدسوقي (تجريبي)',
+            age: 63,
+            formerRole: 'مهندس زراعي سابق بمديرية الزراعة (بالمعاش)',
+            yearsExp: 30,
+            bio: 'خبرة في التعاملات الإدارية للحيازات الزراعية والجمعيات الزراعية وتوجيه المزارعين.',
+            categoryId: 'cat-agriculture',
+            categories: ['cat-agriculture'],
+            governorates: ['الدقهلية', 'الشرقية', 'القليوبية'],
+            districts: 'محافظات الدلتا',
+            priceInPerson: 250,
+            priceRemote: 100,
+            rating: 4.8,
+            reviewsCount: 8,
+            completedCount: 11,
+            availableDays: ['الأحد', 'الثلاثاء', 'الخميس'],
+            timeSlots: ['09:00 صباحاً - 12:00 ظهراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          },
+          {
+            id: 'ret-d-industry',
+            name: 'م. إيهاب منصور (تجريبي)',
+            age: 62,
+            formerRole: 'مدير سابق بهيئة التنمية الصناعية (بالمعاش)',
+            yearsExp: 28,
+            bio: 'خبرة في توضيح الجهات والتراخيص الإدارية المرتبطة بالمنشآت والأنشطة الصناعية.',
+            categoryId: 'cat-industry',
+            categories: ['cat-industry'],
+            governorates: ['القاهرة', 'الجيزة', 'الشرقية'],
+            districts: 'القاهرة الكبرى والعاشر من رمضان',
+            priceInPerson: 300,
+            priceRemote: 150,
+            rating: 4.9,
+            reviewsCount: 10,
+            completedCount: 15,
+            availableDays: ['الإثنين', 'الأربعاء'],
+            timeSlots: ['09:00 صباحاً - 12:00 ظهراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          },
+          {
+            id: 'ret-d-smallprojects',
+            name: 'أ. نادية الجندي (تجريبي)',
+            age: 61,
+            formerRole: 'أخصائية سابقة بجهاز تنمية المشروعات (بالمعاش)',
+            yearsExp: 27,
+            bio: 'توجيه أولي لأصحاب الأفكار والمشروعات الصغيرة لفهم الجهات المعنية وترتيب البداية.',
+            categoryId: 'cat-smallprojects',
+            categories: ['cat-smallprojects'],
+            governorates: ['القاهرة', 'الجيزة', 'الإسكندرية'],
+            districts: 'القاهرة الكبرى والإسكندرية',
+            priceInPerson: 300,
+            priceRemote: 150,
+            rating: 4.8,
+            reviewsCount: 11,
+            completedCount: 17,
+            availableDays: ['الأحد', 'الثلاثاء', 'الأربعاء'],
+            timeSlots: ['09:00 صباحاً - 12:00 ظهراً', '12:00 ظهراً - 02:30 عصراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          },
+          {
+            id: 'ret-d-localgov',
+            name: 'أ. وليد صبري (تجريبي)',
+            age: 64,
+            formerRole: 'مدير إدارة سابق بالحي والوحدة المحلية (بالمعاش)',
+            yearsExp: 33,
+            bio: 'خبرة في التعاملات الإدارية داخل الأحياء والمراكز التكنولوجية وتوجيه المواطنين للإدارة المختصة.',
+            categoryId: 'cat-localgov',
+            categories: ['cat-localgov'],
+            governorates: ['القاهرة', 'الجيزة'],
+            districts: 'مصر الجديدة، مدينة نصر، الدقي',
+            priceInPerson: 300,
+            priceRemote: 150,
+            rating: 4.7,
+            reviewsCount: 13,
+            completedCount: 19,
+            availableDays: ['الأحد', 'الإثنين', 'الخميس'],
+            timeSlots: ['09:00 صباحاً - 12:00 ظهراً'],
+            isAvailable: true,
+            sampleBadge: 'بيانات تجريبية'
+          }
+        ],
+        bookings: [
+          {
+            id: 'bk-101',
+            reference: 'SND-2026-1041',
+            customerName: 'كريم طارق عبد العزيز',
+            customerPhone: '01012345678',
+            categoryId: 'cat-civil',
+            procedureId: 'proc-civil-1',
+            procedureTitle: 'الأحوال المدنية (السجل المدني)',
+            customNotes: 'استفسار بخصوص تعديل بيانات المهنة في البطاقة بعد التخرج',
+            governorate: 'القاهرة',
+            assistanceMode: 'in_person',
+            retireeId: 'ret-1',
+            retireeName: 'أ. محمود عبد الرحمن السيد',
+            date: '2026-10-22',
+            timeSlot: '09:00 صباحاً - 12:00 ظهراً',
+            meetingNotes: 'أمام سجل مدني العباسية',
+            assistanceFee: 250,
+            commissionRate: 15,
+            commissionAmount: 37.5,
+            retireeEarnings: 212.5,
+            isCustomQuote: false,
+            paymentMethod: 'cash',
+            status: 'pending',
+            createdAt: '2026-10-18'
+          },
+          {
+            id: 'bk-102',
+            reference: 'SND-2026-1038',
+            customerName: 'مريم أحمد فؤاد',
+            customerPhone: '01123456789',
+            categoryId: 'cat-passports',
+            procedureId: 'proc-passports-1',
+            procedureTitle: 'الجوازات',
+            customNotes: 'استفسار عام حول استخراج جواز سفر لأول مرة',
+            governorate: 'القاهرة',
+            assistanceMode: 'remote',
+            retireeId: 'ret-d-passports',
+            retireeName: 'أ. سامي عبد الحميد (تجريبي)',
+            date: '2026-10-15',
+            timeSlot: '09:00 صباحاً - 12:00 ظهراً',
+            meetingNotes: 'جلسة أونلاين',
+            assistanceFee: 140,
+            commissionRate: 15,
+            commissionAmount: 21,
+            retireeEarnings: 119,
+            isCustomQuote: false,
+            paymentMethod: 'cash',
+            status: 'completed',
+            createdAt: '2026-10-12'
+          },
+          {
+            id: 'bk-103',
+            reference: 'SND-2026-1039',
+            customerName: 'يوسف سامح النجار',
+            customerPhone: '01234567890',
+            categoryId: 'cat-notary',
+            procedureId: 'proc-notary-1',
+            procedureTitle: 'الشهر العقاري',
+            customNotes: 'استفسار حول عمل توكيل خاص لإدارة شؤون بنكية',
+            governorate: 'الجيزة',
+            assistanceMode: 'remote',
+            retireeId: 'ret-2',
+            retireeName: 'أ. سلوى حسن الشافعي',
+            date: '2026-10-21',
+            timeSlot: '11:00 صباحاً - 02:00 ظهراً',
+            meetingNotes: 'مكالمة إرشادية قبل التوجه لفرع الدقي',
+            assistanceFee: 130,
+            commissionRate: 15,
+            commissionAmount: 19.5,
+            retireeEarnings: 110.5,
+            isCustomQuote: false,
+            paymentMethod: 'instapay',
+            status: 'confirmed',
+            createdAt: '2026-10-17'
+          },
+          {
+            id: 'bk-104',
+            reference: 'SND-2026-1040',
+            customerName: 'عمر خالد عبد المنعم',
+            customerPhone: '01555667788',
+            categoryId: 'cat-traffic',
+            procedureId: 'proc-traffic-1',
+            procedureTitle: 'المرور',
+            customNotes: 'مرافقة حضورية لتجديد رخصة سيارة بمرور مدينة نصر',
+            governorate: 'القاهرة',
+            assistanceMode: 'in_person',
+            retireeId: 'ret-3',
+            retireeName: 'أ. كمال الدين فاروق علي',
+            date: '2026-10-14',
+            timeSlot: '08:00 صباحاً - 11:00 صباحاً',
+            meetingNotes: 'وحدة مرور مدينة نصر',
+            assistanceFee: 380,
+            commissionRate: 15,
+            commissionAmount: 57,
+            retireeEarnings: 323,
+            isCustomQuote: false,
+            paymentMethod: 'cash',
+            status: 'completed',
+            createdAt: '2026-10-10'
+          }
+        ],
+        retireeApplications: [
+          {
+            id: 'app-201',
+            name: 'أ. عبد الحميد شوقي زهران',
+            age: 62,
+            phone: '01066554433',
+            governorate: 'الإسكندرية',
+            formerRole: 'مدير مكتب توثيق سابق بالشهر العقاري (بالمعاش)',
+            yearsExp: 31,
+            categoryId: 'cat-notary',
+            categories: ['cat-notary'],
+            proposedInPersonFee: 260,
+            proposedRemoteFee: 110,
+            status: 'pending_review',
+            submittedAt: '2026-10-17'
+          },
+          {
+            id: 'app-202',
+            name: 'أ. هدى عبد السلام قنديل',
+            age: 60,
+            phone: '01144332211',
+            governorate: 'القاهرة',
+            formerRole: 'مراجعة إدارية سابقة بالتأمينات الاجتماعية (بالمعاش)',
+            yearsExp: 27,
+            categoryId: 'cat-insurance',
+            categories: ['cat-insurance'],
+            proposedInPersonFee: 240,
+            proposedRemoteFee: 100,
+            status: 'pending_review',
+            submittedAt: '2026-10-18'
+          }
+        ],
+        complaints: [
+          {
+            id: 'cmp-301',
+            bookingRef: 'SND-2026-1039',
+            customerName: 'يوسف سامح النجار',
+            customerPhone: '01234567890',
+            subject: 'استفسار عن تعديل موعد الجلسة',
+            details: 'أرغب في معرفة إمكانية تقديم موعد المكالمة ساعة واحدة.',
+            status: 'open',
+            adminNote: '',
+            createdAt: '2026-10-18'
+          }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+    let state = loadState();
+
+    function sanitizeLoadedState(parsed) {
+      const base = getInitialState();
+      const out = Object.assign({}, base, parsed);
+      ['brand', 'config', 'ui', 'bookingDraft'].forEach(k => {
+        out[k] = Object.assign({}, base[k], (parsed[k] && typeof parsed[k] === 'object') ? parsed[k] : {});
+      });
+      ['governorates', 'categories', 'procedures', 'retirees'].forEach(k => {
+        if (!Array.isArray(out[k]) || !out[k].length) out[k] = base[k];
+      });
+      ['bookings', 'retireeApplications', 'complaints'].forEach(k => {
+        if (!Array.isArray(out[k])) out[k] = [];
+      });
+      out.bookings = out.bookings.filter(b => b && typeof b === 'object' && b.id);
+      const seen = new Set();
+      out.bookings.forEach((b, i) => {
+        if (!b.reference || seen.has(b.reference)) b.reference = 'SND-' + new Date().getFullYear() + '-R' + (i + 1);
+        seen.add(b.reference);
+      });
+      const dr = out.bookingDraft;
+      if (Number(dr.step) >= 3 && Number(dr.step) < 6 && !out.retirees.some(r => r.id === dr.retireeId)) dr.step = 2;
+      return out;
+    }
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(DEFAULT_BRAND_CONFIG.storageKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.bookings && parsed.retirees && parsed.categories) {
+            if (parsed.bookingDraft && (!parsed.bookingDraft.date || parsed.bookingDraft.date < getTodayISODate())) {
+              parsed.bookingDraft.date = getTodayISODate();
+              parsed.bookingDraft.timeSlot = '';
+            }
+            return sanitizeLoadedState(parsed);
+          }
+        }
+      } catch (err) {}
+      return getInitialState();
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(DEFAULT_BRAND_CONFIG.storageKey, JSON.stringify(state));
+      } catch (err) {}
+    }
+
+    function resetDemoData() {
+      state = getInitialState();
+      saveState();
+      closeModal();
+      showToast('تمت إعادة ضبط جميع البيانات التجريبية إلى حالتها الافتراضية بنجاح.', 'success');
+      renderApp();
+    }
+
+    // =========================================================================
+    // 4. FINANCIAL & METRICS CALCULATOR
+    // =========================================================================
+    function calculateFinancialsForFee(feeAmount, commissionRateOverride) {
+      const rate = typeof commissionRateOverride === 'number'
+        ? commissionRateOverride
+        : Number(state.config.commissionRate || 15);
+      const gross = Math.max(0, Number(feeAmount) || 0);
+      const commission = Math.round((gross * (rate / 100)) * 100) / 100;
+      const netRetiree = Math.round((gross - commission) * 100) / 100;
+      return {
+        gross: gross,
+        commissionRate: rate,
+        commissionAmount: commission,
+        retireeEarnings: netRetiree
+      };
+    }
+
+    function computePlatformMetrics() {
+      const all = state.bookings || [];
+      const totalCount = all.length;
+      const pendingCount = all.filter(b => b.status === 'pending').length;
+      const confirmedCount = all.filter(b => b.status === 'confirmed' || b.status === 'in_progress').length;
+      const completedCount = all.filter(b => b.status === 'completed').length;
+      const cancelledCount = all.filter(b => b.status === 'cancelled').length;
+
+      const nonCancelled = all.filter(b => b.status !== 'cancelled');
+      const completedOnly = all.filter(b => b.status === 'completed');
+
+      let grossBookingValue = 0;
+      let platformCommissionRevenue = 0;
+      let retireeEarningsTotal = 0;
+
+      nonCancelled.forEach(b => {
+        grossBookingValue += Number(b.assistanceFee || 0);
+        platformCommissionRevenue += Number(b.commissionAmount || 0);
+        retireeEarningsTotal += Number(b.retireeEarnings || 0);
+      });
+
+      let completedGross = 0;
+      let completedCommission = 0;
+      let completedRetireeNet = 0;
+      completedOnly.forEach(b => {
+        completedGross += Number(b.assistanceFee || 0);
+        completedCommission += Number(b.commissionAmount || 0);
+        completedRetireeNet += Number(b.retireeEarnings || 0);
+      });
+
+      const sumBy = (arr, k) => Math.round(arr.reduce((s, b) => s + Number(b[k] || 0), 0) * 100) / 100;
+      const gP = all.filter(b => b.status === 'pending'), gC = all.filter(b => b.status === 'confirmed' || b.status === 'in_progress'), gX = all.filter(b => b.status === 'cancelled');
+      return {
+        pendingGross: sumBy(gP, 'assistanceFee'), pendingCommission: sumBy(gP, 'commissionAmount'), pendingNet: sumBy(gP, 'retireeEarnings'),
+        confirmedGross: sumBy(gC, 'assistanceFee'), confirmedCommission: sumBy(gC, 'commissionAmount'), confirmedNet: sumBy(gC, 'retireeEarnings'),
+        cancelledGross: sumBy(gX, 'assistanceFee'),
+        totalCount,
+        pendingCount,
+        confirmedCount,
+        completedCount,
+        cancelledCount,
+        grossBookingValue: Math.round(grossBookingValue * 100) / 100,
+        platformCommissionRevenue: Math.round(platformCommissionRevenue * 100) / 100,
+        retireeEarningsTotal: Math.round(retireeEarningsTotal * 100) / 100,
+        completedGross: Math.round(completedGross * 100) / 100,
+        completedCommission: Math.round(completedCommission * 100) / 100,
+        completedRetireeNet: Math.round(completedRetireeNet * 100) / 100,
+        pendingApplicationsCount: (state.retireeApplications || []).filter(a => a.status === 'pending_review').length,
+        openComplaintsCount: (state.complaints || []).filter(c => c.status !== 'resolved').length
+      };
+    }
+
+    function computeRetireeMetrics(retireeId) {
+      const myBookings = (state.bookings || []).filter(b => b.retireeId === retireeId);
+      const pending = myBookings.filter(b => b.status === 'pending');
+      const upcoming = myBookings.filter(b => b.status === 'confirmed' || b.status === 'in_progress');
+      const completed = myBookings.filter(b => b.status === 'completed');
+      const cancelled = myBookings.filter(b => b.status === 'cancelled');
+
+      let completedNetEarnings = 0;
+      let expectedUpcomingNet = 0;
+      completed.forEach(b => { completedNetEarnings += Number(b.retireeEarnings || 0); });
+      upcoming.forEach(b => { expectedUpcomingNet += Number(b.retireeEarnings || 0); });
+
+      return {
+        total: myBookings.length,
+        pendingCount: pending.length,
+        upcomingCount: upcoming.length,
+        completedCount: completed.length,
+        cancelledCount: cancelled.length,
+        completedNetEarnings: Math.round(completedNetEarnings * 100) / 100,
+        expectedUpcomingNet: Math.round(expectedUpcomingNet * 100) / 100
+      };
+    }
+
+    // =========================================================================
+    // 5. HELPER UTILITIES
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatCurrency(val) {
+      const n = Math.round((Number(val) || 0) * 100) / 100;
+      if (n === 0) return 'مجانية (0 ج.م)';
+      return n.toLocaleString('ar-EG') + ' ' + (state.config.currency || 'ج.م');
+    }
+
+    function getCategoryById(catId) {
+      return state.categories.find(c => c.id === catId) || { id: catId, name: 'جهة عامة', icon: '🗂️', shortDesc: '' };
+    }
+
+    function getProcedureById(procId) {
+      return state.procedures.find(p => p.id === procId) || state.procedures[0];
+    }
+
+    function getProcedureByCategoryId(catId) {
+      return state.procedures.find(p => p.categoryId === catId) || state.procedures[0];
+    }
+
+    function getRetireeById(retId) {
+      return state.retirees.find(r => r.id === retId) || state.retirees[0];
+    }
+
+    function getAssistanceModeLabel(mode) {
+      if (mode === 'in_person') return 'مقابلة / مرافقة حضورية بالمصلحة';
+      if (mode === 'remote') return 'جلسة استشارة وتوجيه أونلاين / هاتفياً';
+      if (mode === 'authorized_rep') return 'تمثيل قانوني بتوكيل رسمي موثق (حيث يسمح القانون)';
+      return mode;
+    }
+
+    function getPaymentMethodLabel(method) {
+      if (method === 'cash') return 'نقداً عند المقابلة (كاش)';
+      if (method === 'instapay') return 'إنستا باي InstaPay (محاكاة تجريبية)';
+      if (method === 'wallet') return 'محفظة إلكترونية (محاكاة تجريبية)';
+      return method;
+    }
+
+    function getStatusBadgeHtml(status) {
+      switch (status) {
+        case 'pending':
+          return '<span class="badge badge-amber">⏳ قيد انتظار موافقة الخبير</span>';
+        case 'confirmed':
+          return '<span class="badge badge-blue">✅ مؤكد — بانتظار الموعد</span>';
+        case 'in_progress':
+          return '<span class="badge badge-teal">🚶 جاري تنفيذ الجلسة</span>';
+        case 'completed':
+          return '<span class="badge badge-green">🌟 مكتمل بنجاح</span>';
+        case 'cancelled':
+          return '<span class="badge badge-red">✖ ملغي / معتذر عنه</span>';
+        default:
+          return '<span class="badge badge-slate">' + escapeHtml(status) + '</span>';
+      }
+    }
+
+    function getEffectiveBookingPrice(proc, retiree, mode) {
+      if (!proc) return 200;
+      if (mode === 'remote') {
+        return retiree ? Number(retiree.priceRemote ?? proc.indicativePriceRemote ?? 100) : Number(proc.indicativePriceRemote ?? 100);
+      }
+      const baseProc = Number(proc.indicativePriceInPerson ?? 250);
+      const baseRet = retiree ? Number(retiree.priceInPerson ?? 250) : baseProc;
+      return Math.max(baseProc, baseRet);
+    }
+
+    let toastTimer = null;
+    function showToast(message, type) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const bgClass = type === 'error'
+        ? 'bg-red-700 text-white border-red-800'
+        : type === 'warning'
+        ? 'bg-amber-600 text-white border-amber-700'
+        : 'bg-teal-800 text-white border-teal-900';
+
+      container.innerHTML = `
+        <div class="p-3.5 rounded-xl shadow-lg border ${bgClass} flex items-center justify-between gap-3 pointer-events-auto">
+          <div class="text-sm font-bold">${escapeHtml(message)}</div>
+          <button type="button" onclick="clearToast()" class="text-white bg-transparent border-0 font-extrabold cursor-pointer text-base px-1">✕</button>
+        </div>
+      `;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        clearToast();
+      }, 4500);
+    }
+
+    function clearToast() {
+      const container = document.getElementById('toast-container');
+      if (container) container.innerHTML = '';
+    }
+
+    function openModal(htmlContent) {
+      const root = document.getElementById('modal-root');
+      if (!root) return;
+      root.className = 'modal-backdrop';
+      root.innerHTML = `
+        <div class="modal-box" role="dialog" aria-modal="true">
+          ${htmlContent}
+        </div>
+      `;
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      if (!root) return;
+      root.className = 'hidden';
+      root.innerHTML = '';
+    }
+
+    function copyTextSafe(text, label) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('تم نسخ ' + (label || 'النص') + ': ' + text, 'success');
+          }).catch(() => {
+            fallbackCopy(text, label);
+          });
+          return;
+        }
+      } catch (e) {}
+      fallbackCopy(text, label);
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ ' + (label || 'النص') + ': ' + text, 'success');
+      } catch (err) {
+        showToast('الرقم المرجعي: ' + text, 'success');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION & ROLE SWITCHING HANDLERS
+    // =========================================================================
+    function switchRole(newRole) {
+      state.ui.role = newRole;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchCustomerTab(tab) {
+      state.ui.role = 'customer';
+      state.ui.customerTab = tab;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchRetireeTab(tab) {
+      state.ui.retireeTab = tab;
+      saveState();
+      renderApp();
+    }
+
+    function switchAdminTab(tab) {
+      state.ui.adminTab = tab;
+      saveState();
+      renderApp();
+    }
+
+    function startJourneyFromHome(categoryId, procedureId) {
+      state.ui.role = 'customer';
+      const targetCatId = categoryId || state.bookingDraft.categoryId || 'cat-civil';
+      state.bookingDraft.categoryId = targetCatId;
+      const proc = procedureId ? getProcedureById(procedureId) : getProcedureByCategoryId(targetCatId);
+      if (proc) {
+        state.bookingDraft.procedureId = proc.id;
+      }
+      reconcileDraftRetiree();
+      state.bookingDraft.step = 1;
+      state.ui.customerTab = 'booking';
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCategoryInServices(categoryId) {
+      state.ui.role = 'customer';
+      state.ui.serviceFilterCategory = categoryId;
+      const proc = getProcedureByCategoryId(categoryId);
+      if (proc) {
+        state.ui.serviceSelectedProcedureId = proc.id;
+      }
+      state.ui.customerTab = 'services';
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectRetireeAndContinueBooking(retireeId) {
+      const ret = getRetireeById(retireeId);
+      if (!ret) return;
+      const catId = ret.categoryId || (ret.categories && ret.categories[0]) || 'cat-civil';
+      state.bookingDraft.categoryId = catId;
+      const proc = getProcedureByCategoryId(catId);
+      if (proc) state.bookingDraft.procedureId = proc.id;
+      state.bookingDraft.retireeId = ret.id;
+      if (ret.governorates && ret.governorates.length && !ret.governorates.includes(state.bookingDraft.governorate)) {
+        state.bookingDraft.governorate = ret.governorates[0];
+      }
+      if (ret.timeSlots && ret.timeSlots.length) {
+        state.bookingDraft.timeSlot = ret.timeSlots[0];
+      }
+      state.bookingDraft.step = 1;
+      state.ui.role = 'customer';
+      state.ui.customerTab = 'booking';
+      saveState();
+      showToast('تم اختيار الخبير: ' + ret.name + ' — اكتب وصفاً مختصراً لاستفسارك وأكمل الحجز.', 'success');
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 7. CUSTOMER VIEWS RENDERING
+    // =========================================================================
+    function renderCustomerView() {
+      const tab = state.ui.customerTab || 'home';
+      if (tab === 'home') return renderCustomerHome();
+      if (tab === 'services') return renderCustomerServices();
+      if (tab === 'retirees') return renderCustomerRetirees();
+      if (tab === 'booking') return renderCustomerBooking();
+      if (tab === 'dashboard') return renderCustomerDashboard();
+      if (tab === 'legal') return renderCustomerLegal();
+      return renderCustomerHome();
+    }
+
+    function renderCustomerHome() {
+      const q = (state.ui.homeSearchQuery || '').trim().toLowerCase();
+      const matchingCategories = q
+        ? state.categories.filter(c =>
+            c.name.toLowerCase().includes(q) ||
+            c.shortDesc.toLowerCase().includes(q)
+          )
+        : [];
+
+      const activeGovs = state.governorates.filter(g => g.active).map(g => g.name).join(' • ');
+
+      return `
+        <!-- Hero Section -->
+        <section class="rounded-2xl bg-gradient-to-l from-teal-900 via-teal-800 to-teal-700 text-white p-6 md:p-10 shadow-md mb-8">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 bg-teal-950/50 border border-teal-500/40 rounded-full px-3.5 py-1 text-xs font-bold text-teal-100 mb-4">
+              <span>🇪🇬 منصة مصرية للتواصل المباشر مع الخبراء وأصحاب المعاشات</span>
+            </div>
+            <h1 class="text-2xl md:text-4xl font-extrabold leading-snug mb-4">
+              ${escapeHtml(state.brand.valueProposition)}
+            </h1>
+            <p class="text-teal-50 text-base md:text-lg mb-6 leading-relaxed">
+              منصة <strong>«${escapeHtml(state.brand.name)}»</strong> توصّلك مباشرة بخبير عمل سنوات طويلة في الجهة التي تقصدها؛ يشرح لك الموقف ببساطة، يجاوب على استفسارك، ويوجهك للطريق المناسب سواء أونلاين أو بمرافقة حضورية.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="hero-start-btn" onclick="startJourneyFromHome()" class="btn btn-accent text-lg px-7 py-3.5 shadow-lg">
+                💬 تواصل مع خبير الآن
+              </button>
+              <button type="button" onclick="switchCustomerTab('services')" class="btn bg-white/15 hover:bg-white/25 text-white border border-white/30 px-5 py-3">
+                🏛️ تصفح المجالات والجهات
+              </button>
+              <button type="button" onclick="switchCustomerTab('retirees')" class="btn bg-white/10 hover:bg-white/20 text-white border border-white/20 px-5 py-3">
+                👥 الخبراء المتاحون (${state.retirees.length})
+              </button>
+            </div>
+            <div class="mt-5 pt-4 border-t border-teal-600/50 text-xs text-teal-100 flex flex-wrap gap-4">
+              <span>📍 المحافظات المتاحة: <strong>${escapeHtml(activeGovs)}</strong></span>
+              <span>🤝 تواصل إنساني مباشر مع أهل الخبرة</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search Bar for Authorities / Fields -->
+        <section class="card mb-8 border-2 border-teal-600/20" aria-label="البحث عن مجال أو جهة">
+          <label for="home-search-input" class="block text-lg font-extrabold text-slate-900 mb-2">
+            🔍 ما الجهة أو المجال الذي تحتاج فيه مساعدة خبير؟
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="home-search-input"
+              type="search"
+              value="${escapeHtml(state.ui.homeSearchQuery)}"
+              oninput="handleHomeSearchInput(this.value)"
+              placeholder="اكتب اسم الجهة: الشهر العقاري، المرور، الأحوال المدنية، التأمينات، الجوازات، الإرشاد الديني..."
+              class="input-field flex-1"
+            />
+            <button type="button" onclick="switchCustomerTab('services')" class="btn btn-primary">
+              عرض كل المجالات (${state.categories.length})
+            </button>
+          </div>
+          ${q ? `
+            <div class="mt-4 pt-3 border-t border-slate-200">
+              <div class="text-sm font-bold text-slate-700 mb-2">المجالات المطابقة (${matchingCategories.length}):</div>
+              ${matchingCategories.length === 0 ? `
+                <div class="p-4 rounded-xl bg-slate-50 text-slate-600 text-sm">
+                  لم نجد مجالاً مطابقاً حرفياً لـ «${escapeHtml(state.ui.homeSearchQuery)}». يمكنك اختيار <strong>«جهات ومصالح أخرى»</strong> وكتابة استفسارك باختصار للتواصل مع خبير.
+                  <div class="mt-2">
+                    <button type="button" onclick="startJourneyFromHome('cat-other')" class="btn btn-outline text-xs py-1.5 px-3">
+                      احجز استشارة عامة مع خبير
+                    </button>
+                  </div>
+                </div>
+              ` : `
+                <div class="grid-cards grid-cards-2">
+                  ${matchingCategories.map(c => {
+                    const expertsCount = state.retirees.filter(r => r.categoryId === c.id && r.isAvailable).length;
+                    return `
+                      <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-2">
+                        <div>
+                          <span class="badge badge-teal text-xs mb-1">${c.icon} ${escapeHtml(c.name)}</span>
+                          <p class="text-xs text-slate-700 mt-1 mb-2">${escapeHtml(c.shortDesc)}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+                          <span class="text-xs font-extrabold text-teal-800">الخبراء المتاحون: ${expertsCount}</span>
+                          <button type="button" onclick="openCategoryInServices('${c.id}')" class="btn btn-primary text-xs py-1.5 px-3">
+                            عرض الخبراء والحجز
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+          ` : ''}
+        </section>
+
+        <!-- Fields & Authorities Grid -->
+        <section class="mb-10" aria-labelledby="sec-categories-heading">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 id="sec-categories-heading" class="text-xl md:text-2xl font-extrabold text-slate-900 m-0">
+                اختر المجال أو الجهة
+              </h2>
+              <p class="text-sm text-slate-600 m-0">تواصل مباشرة مع خبير لديه خبرة سابقة في الجهة المختصة لمساعدتك على فهم موقفك</p>
+            </div>
+          </div>
+          <div class="grid-cards grid-cards-2 grid-cards-3">
+            ${state.categories.map(cat => {
+              const expertsCount = state.retirees.filter(r => r.categoryId === cat.id && r.isAvailable).length;
+              return `
+                <div class="card flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="text-3xl" aria-hidden="true">${cat.icon}</span>
+                      <span class="badge badge-teal">${escapeHtml(cat.badge)}</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900 m-0 mb-1">${escapeHtml(cat.name)}</h3>
+                    <p class="text-sm text-slate-600 m-0 mb-4">${escapeHtml(cat.shortDesc)}</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-3 border-t border-slate-100 gap-2">
+                    <button type="button" onclick="openCategoryInServices('${cat.id}')" class="btn btn-secondary text-xs py-2 px-3 flex-1">
+                      👥 الخبراء المتاحون (${expertsCount})
+                    </button>
+                    <button type="button" onclick="startJourneyFromHome('${cat.id}')" class="btn btn-primary text-xs py-2 px-3 flex-1">
+                      احجز جلسة ←
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="card bg-teal-900 text-white mb-10 p-6 md:p-8">
+          <h2 class="text-xl md:text-2xl font-extrabold m-0 mb-2">إزاي «${escapeHtml(state.brand.name)}» بيساعدك؟</h2>
+          <p class="text-teal-100 text-sm m-0 mb-6">تجربة بسيطة ومباشرة توصلك بإنسان خبير يفهمك ويوجهك بدون تعقيد</p>
+          <div class="grid-cards grid-cards-2 grid-cards-4">
+            <div class="bg-teal-800/80 border border-teal-600/40 rounded-xl p-4">
+              <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center mb-2">١</div>
+              <h3 class="font-bold text-base m-0 mb-1">اختر المجال أو المصلحة</h3>
+              <p class="text-xs text-teal-100 m-0">حدد الجهة التي لديك استفسار بخصوصها واكتب وصفاً مختصراً لموضوعك أو اختر استفساراً عاماً.</p>
+            </div>
+            <div class="bg-teal-800/80 border border-teal-600/40 rounded-xl p-4">
+              <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center mb-2">٢</div>
+              <h3 class="font-bold text-base m-0 mb-1">تعرّف على الخبراء المتخصصين</h3>
+              <p class="text-xs text-teal-100 m-0">شاهد خبراء عملوا فعلياً في هذه الجهة، واطلع على سنوات خبرتهم وتقييماتهم وطريقة تقديم الخدمة.</p>
+            </div>
+            <div class="bg-teal-800/80 border border-teal-600/40 rounded-xl p-4">
+              <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center mb-2">٣</div>
+              <h3 class="font-bold text-base m-0 mb-1">اختر أونلاين أو مقابلة حضورية</h3>
+              <p class="text-xs text-teal-100 m-0">احجز جلسة هاتفية/أونلاين لفهم موقفك من المنزل، أو اطلب مرافقة حضورية مع الخبير إذا كانت متاحة.</p>
+            </div>
+            <div class="bg-teal-800/80 border border-teal-600/40 rounded-xl p-4">
+              <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center mb-2">٤</div>
+              <h3 class="font-bold text-base m-0 mb-1">احصل على توجيه واضح</h3>
+              <p class="text-xs text-teal-100 m-0">تواصل مع الخبير في الموعد المحدد ليجيب على أسئلتك ويوجهك للطريق الصحيح بكل وضوح.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Experts -->
+        <section class="mb-10" aria-labelledby="sec-retirees-heading">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 id="sec-retirees-heading" class="text-xl md:text-2xl font-extrabold text-slate-900 m-0">
+                نماذج من الخبراء المتاحين على المنصة
+              </h2>
+              <p class="text-sm text-slate-600 m-0">
+                أصحاب خبرة عملية سابقة جاهزون لمساعدتك وتوجيهك — <span class="text-amber-800 font-bold">(بيانات تجريبية للعرض)</span>
+              </p>
+            </div>
+            <button type="button" onclick="switchCustomerTab('retirees')" class="btn btn-outline text-sm py-2 px-4">
+              عرض كل الخبراء (${state.retirees.length})
+            </button>
+          </div>
+          <div class="grid-cards grid-cards-2 grid-cards-3">
+            ${state.retirees.slice(0, 3).map(ret => renderRetireeCardHtml(ret)).join('')}
+          </div>
+        </section>
+
+        <!-- Trust & Retiree CTA -->
+        <section class="grid-cards grid-cards-2 mb-10">
+          <div class="card border-r-4 border-r-teal-700">
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-3">🛡️ لماذا يثق المواطنون في «${escapeHtml(state.brand.name)}»؟</h2>
+            <ul class="m-0 pr-5 space-y-2 text-sm text-slate-700">
+              <li><strong>خبرة بشرية حقيقية:</strong> تتحدث مع شخص عمل داخل الجهة لسنوات ويفهم طبيعة العمل فيها بعيداً عن التعقيد.</li>
+              <li><strong>شفافية كاملة في الأتعاب:</strong> أتعاب جلسة التوجيه أو المرافقة محددة مسبقاً ومنفصلة تماماً عن أي رسوم حكومية.</li>
+              <li><strong>احترام كامل للقانون:</strong> المنصة للتوجيه والفهم والمساعدة المشروعة فقط ولا تروج لأي استثناءات غير قانونية.</li>
+              <li><strong>خصوصية تامة:</strong> لا نطلب رقمك القومي ولا صور مستنداتك الشخصية.</li>
+            </ul>
+          </div>
+
+          <div class="card bg-amber-50/70 border border-amber-300 flex flex-col justify-between">
+            <div>
+              <span class="badge badge-amber mb-2">فرصة لأصحاب الخبرة والمعاشات</span>
+              <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-2">
+                هل لديك خبرة عملية سابقة في إحدى المصالح أو الجهات؟
+              </h2>
+              <p class="text-sm text-slate-700 m-0 mb-4">
+                شارك خبرتك مع الناس، ساعدهم في فهم مواقفهم وتوجيههم للطريق السليم عبر جلسات أونلاين أو مقابلات حضورية في المواعيد التي تناسبك.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-home-join-retiree" onclick="openJoinRetireeModal()" class="btn btn-accent text-sm">
+                ✍️ انضم كخبير على المنصة
+              </button>
+              <button type="button" onclick="switchRole('retiree')" class="btn btn-secondary text-sm">
+                معاينة بوابة الخبير
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function handleHomeSearchInput(val) {
+      state.ui.homeSearchQuery = val;
+      saveState();
+      renderApp();
+      const input = document.getElementById('home-search-input');
+      if (input) {
+        input.focus();
+        try {
+          input.setSelectionRange(val.length, val.length);
+        } catch (e) {}
+      }
+    }
+
+    // =========================================================================
+    // 8. FIELDS & AUTHORITIES VIEW (Simplified: Brief Intro + Available Experts)
+    // =========================================================================
+    function renderCustomerServices() {
+      const selectedCatId = (state.ui.serviceFilterCategory && state.ui.serviceFilterCategory !== 'all')
+        ? state.ui.serviceFilterCategory
+        : state.categories[0].id;
+      const selectedCat = getCategoryById(selectedCatId);
+      const expertsInCat = state.retirees.filter(r => r.categoryId === selectedCat.id);
+
+      return `
+        <div class="mb-6">
+          <h1 class="text-2xl font-extrabold text-slate-900 m-0 mb-1">المجالات والجهات المتاحة</h1>
+          <p class="text-sm text-slate-600 m-0">
+            اختر المجال الذي تحتاج فيه المساعدة، وتواصل مباشرة مع خبير لديه خبرة سابقة في الجهة المختصة.
+          </p>
+        </div>
+
+        <!-- Category Selector Pills -->
+        <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="اختر المجال">
+          ${state.categories.map(c => `
+            <button type="button" onclick="setServiceCategoryFilter('${c.id}')" class="btn ${selectedCat.id === c.id ? 'btn-primary' : 'btn-secondary'} text-xs py-2 px-3.5">
+              ${c.icon} ${escapeHtml(c.name)}
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Selected Field Brief Card (No checklists, no gov forms, no procedural steps) -->
+        <div class="card border-2 border-teal-700/30 bg-gradient-to-l from-teal-50/60 to-white mb-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="max-w-3xl">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-3xl">${selectedCat.icon}</span>
+                <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 m-0">المجال: ${escapeHtml(selectedCat.name)}</h2>
+                <span class="badge badge-teal">${escapeHtml(selectedCat.badge)}</span>
+              </div>
+              <p class="text-base text-slate-800 m-0 mb-3 leading-relaxed">
+                ${escapeHtml(selectedCat.shortDesc)}
+              </p>
+              <div class="text-xs text-teal-900 bg-teal-50 border border-teal-200 rounded-xl px-3.5 py-2.5 inline-block">
+                💡 <strong>كيف يساعدك الخبير هنا؟</strong> ${escapeHtml(selectedCat.expertHelpSummary || 'يساعدك على فهم موقفك والإجابة على استفساراتك وتوجيهك للطريق المناسب.')}
+              </div>
+            </div>
+            <div class="flex flex-col gap-2 shrink-0">
+              <button type="button" onclick="startJourneyFromHome('${selectedCat.id}')" class="btn btn-primary">
+                💬 احجز جلسة في هذا المجال ←
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Available Experts for this Field -->
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-slate-900 m-0">
+            الخبراء المتاحون للحجز في مجال «${escapeHtml(selectedCat.name)}» (${expertsInCat.length})
+          </h3>
+          <button type="button" onclick="switchCustomerTab('retirees')" class="btn btn-outline text-xs py-1.5 px-3">
+            عرض جميع الخبراء في كل المجالات
+          </button>
+        </div>
+
+        ${expertsInCat.length === 0 ? `
+          <div class="card text-center py-8">
+            <p class="text-sm text-slate-700 mb-3">لا يوجد خبراء مسجلون في هذا المجال حالياً. يمكنك حجز استشارة عامة وسيتم توجيهك لخبير مناسب.</p>
+            <button type="button" onclick="startJourneyFromHome('cat-other')" class="btn btn-primary text-sm">
+              احجز استشارة عامة مع خبير
+            </button>
+          </div>
+        ` : `
+          <div class="grid-cards grid-cards-2 grid-cards-3">
+            ${expertsInCat.map(r => renderRetireeCardHtml(r)).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function setServiceCategoryFilter(catId) {
+      state.ui.serviceFilterCategory = catId;
+      const proc = getProcedureByCategoryId(catId);
+      if (proc) {
+        state.ui.serviceSelectedProcedureId = proc.id;
+      }
+      saveState();
+      renderApp();
+    }
+
+    // =========================================================================
+    // 9. EXPERTS DIRECTORY VIEW
+    // =========================================================================
+    function renderRetireeCardHtml(ret) {
+      const cat = getCategoryById(ret.categoryId || (ret.categories || [])[0]);
+      const isFree = Number(ret.priceRemote) === 0 && Number(ret.priceInPerson) === 0;
+
+      return `
+        <div class="card flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-teal-100 text-teal-900 font-extrabold text-lg flex items-center justify-center border border-teal-300 shrink-0">
+                  ${escapeHtml(ret.name.replace('أ. ', '').replace('م. ', '').charAt(0))}
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-base text-slate-900 m-0">${escapeHtml(ret.name)}</h3>
+                  <div class="text-xs text-slate-500 font-semibold">خبرة ${ret.yearsExp} عاماً</div>
+                </div>
+              </div>
+              <span class="badge badge-amber text-xs">${escapeHtml(ret.sampleBadge || 'بيانات تجريبية')}</span>
+            </div>
+
+            <div class="text-xs font-bold text-teal-800 bg-teal-50 px-3 py-2 rounded-lg mb-3">
+              💼 ${escapeHtml(ret.formerRole)}
+            </div>
+
+            <p class="text-sm text-slate-700 m-0 mb-3 leading-relaxed">
+              ${escapeHtml(ret.bio)}
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <span class="badge badge-teal text-xs">${cat.icon} ${escapeHtml(cat.name)}</span>
+              <span class="badge badge-slate text-xs">💻 أونلاين</span>
+              ${Number(ret.priceInPerson) > 0 ? '<span class="badge badge-slate text-xs">🤝 مقابلة / مرافقة حضورية</span>' : ''}
+            </div>
+
+            <div class="text-xs text-slate-600 space-y-1 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div>📍 <strong>نطاق التواجد:</strong> ${escapeHtml((ret.governorates || []).join('، '))} (${escapeHtml(ret.districts)})</div>
+              <div>🗓️ <strong>أيام الإتاحة:</strong> ${escapeHtml((ret.availableDays || []).join('، '))}</div>
+              <div>⭐ <strong>التقييم:</strong> ${ret.rating ? ret.rating + ' من 5 (' + ret.reviewsCount + ' تقييم)' : 'خبير جديد'} • ${ret.completedCount} جلسة مكتملة</div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200">
+            <div class="flex items-center justify-between text-xs mb-3">
+              <div>
+                <span class="text-slate-500">جلسة أونلاين:</span>
+                <strong class="text-slate-900">${isFree ? 'مجانية' : formatCurrency(ret.priceRemote)}</strong>
+              </div>
+              ${Number(ret.priceInPerson) > 0 ? `
+                <div>
+                  <span class="text-slate-500">مقابلة / مرافقة حضورية:</span>
+                  <strong class="text-teal-800 text-sm">${formatCurrency(ret.priceInPerson)}</strong>
+                </div>
+              ` : ''}
+            </div>
+            ${ret.isAvailable ? `
+              <button type="button" onclick="selectRetireeAndContinueBooking('${ret.id}')" class="btn btn-primary w-full text-sm">
+                احجز جلسة مع هذا الخبير ←
+              </button>
+            ` : `
+              <button type="button" disabled class="btn btn-secondary w-full text-sm">
+                غير متاح حالياً
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCustomerRetirees() {
+      const catFilter = state.ui.retireeFilterCategory || 'all';
+      const govFilter = state.ui.retireeFilterGov || 'all';
+
+      const filtered = state.retirees.filter(r => {
+        const matchCat = catFilter === 'all' || r.categoryId === catFilter || (r.categories && r.categories.includes(catFilter));
+        const matchGov = govFilter === 'all' || (r.governorates && r.governorates.includes(govFilter));
+        return matchCat && matchGov;
+      });
+
+      const activeGovs = state.governorates.filter(g => g.active);
+
+      return `
+        <div class="mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h1 class="text-2xl font-extrabold text-slate-900 m-0">الخبراء المتخصصون</h1>
+            <button type="button" onclick="openJoinRetireeModal()" class="btn btn-outline text-xs py-2 px-3">
+              + انضم كخبير على المنصة
+            </button>
+          </div>
+          <p class="text-sm text-slate-600 m-0">
+            تعرّف على خبراتهم السابقة وتقييماتهم واختر الخبير المناسب للتواصل معه أونلاين أو حضورياً.
+          </p>
+        </div>
+
+        <!-- Filters -->
+        <div class="card mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+          <div>
+            <label for="ret-filter-cat" class="block text-xs font-bold text-slate-700 mb-1">تصفية حسب المجال / الجهة:</label>
+            <select id="ret-filter-cat" onchange="updateRetireeFilters(this.value, null)" class="select-field">
+              <option value="all" ${catFilter === 'all' ? 'selected' : ''}>كل المجالات والجهات</option>
+              ${state.categories.map(c => `
+                <option value="${c.id}" ${catFilter === c.id ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>
+              `).join('')}
+            </select>
+          </div>
+          <div>
+            <label for="ret-filter-gov" class="block text-xs font-bold text-slate-700 mb-1">تصفية حسب المحافظة:</label>
+            <select id="ret-filter-gov" onchange="updateRetireeFilters(null, this.value)" class="select-field">
+              <option value="all" ${govFilter === 'all' ? 'selected' : ''}>كل المحافظات المتاحة</option>
+              ${activeGovs.map(g => `
+                <option value="${escapeHtml(g.name)}" ${govFilter === g.name ? 'selected' : ''}>${escapeHtml(g.name)}</option>
+              `).join('')}
+            </select>
+          </div>
+          <div>
+            <button type="button" onclick="updateRetireeFilters('all', 'all')" class="btn btn-secondary w-full text-sm">
+              عرض كل الخبراء (${state.retirees.length})
+            </button>
+          </div>
+        </div>
+
+        ${filtered.length === 0 ? `
+          <div class="card text-center py-10">
+            <div class="text-3xl mb-2">🔍</div>
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-1">لا يوجد خبراء مطابقون لهذا الفلتر حالياً</h2>
+            <p class="text-sm text-slate-600 mb-4">جرّب اختيار جميع المحافظات (حيث تتوفر جلسات أونلاين لكل المحافظات).</p>
+            <button type="button" onclick="updateRetireeFilters('all', 'all')" class="btn btn-primary text-sm">
+              عرض جميع الخبراء المتاحين
+            </button>
+          </div>
+        ` : `
+          <div class="grid-cards grid-cards-2 grid-cards-3">
+            ${filtered.map(r => renderRetireeCardHtml(r)).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function updateRetireeFilters(cat, gov) {
+      if (cat !== null) state.ui.retireeFilterCategory = cat;
+      if (gov !== null) state.ui.retireeFilterGov = gov;
+      saveState();
+      renderApp();
+    }
+
+    // =========================================================================
+    // 10. STREAMLINED BOOKING FLOW (5 SIMPLE STEPS — NO PROCEDURAL FIELDS)
+    // =========================================================================
+    function getArabicWeekdayForISODate(isoDate) {
+      if (!isoDate) return '';
+      const date = new Date(`${isoDate}T12:00:00`);
+      return ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'][date.getDay()];
+    }
+
+    function getAvailableTimeSlotsForBooking(retiree, isoDate) {
+      if (!retiree || !isoDate || isoDate < getTodayISODate()) return [];
+      const dayName = getArabicWeekdayForISODate(isoDate);
+      if (!(retiree.availableDays || []).includes(dayName)) return [];
+      return (retiree.timeSlots || []).filter(slot => !(state.bookings || []).some(b =>
+        b.retireeId === retiree.id && b.date === isoDate && b.timeSlot === slot &&
+        ['pending', 'confirmed', 'in_progress'].includes(b.status)
+      ));
+    }
+
+    function renderCustomerBooking() {
+      const d = state.bookingDraft;
+      const step = Math.min(6, Math.max(1, Number(d.step || 1)));
+      const cat = getCategoryById(d.categoryId);
+      const proc = getProcedureByCategoryId(d.categoryId);
+      const ret = getRetireeById(d.retireeId);
+      const fee = getEffectiveBookingPrice(proc, ret, d.assistanceMode);
+      const fin = calculateFinancialsForFee(fee);
+      const activeGovs = state.governorates.filter(g => g.active);
+
+      const stepTitles = [
+        { num: 1, label: '١. المجال والاستفسار' },
+        { num: 2, label: '٢. اختيار الخبير' },
+        { num: 3, label: '٣. نوع الجلسة والموعد' },
+        { num: 4, label: '٤. بيانات التواصل' },
+        { num: 5, label: '٥. مراجعة وتأكيد' },
+        { num: 6, label: '٦. تم الحجز' }
+      ];
+
+      let stepBodyHtml = '';
+
+      if (step === 1) {
+        stepBodyHtml = `
+          <h2 class="text-xl font-extrabold text-slate-900 m-0 mb-2">الخطوة ١: اختر المجال واكتب وصفاً مختصراً لاستفسارك</h2>
+          <p class="text-sm text-slate-600 m-0 mb-5">لا تحتاج لمعرفة أي تفاصيل إجرائية مسبقاً؛ فقط اختر الجهة واكتب سؤالك ببساطة أو اتركه كاستفسار عام.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+            <div>
+              <label for="bk-category" class="block text-sm font-bold text-slate-800 mb-1">المجال أو المصلحة المختصة:</label>
+              <select id="bk-category" onchange="handleBookingCategoryChange(this.value)" class="select-field">
+                ${state.categories.map(c => `
+                  <option value="${c.id}" ${d.categoryId === c.id ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>
+                `).join('')}
+              </select>
+            </div>
+
+            <div>
+              <label for="bk-governorate" class="block text-sm font-bold text-slate-800 mb-1">المحافظة:</label>
+              <select id="bk-governorate" onchange="handleBookingFieldChange('governorate', this.value)" class="select-field">
+                ${activeGovs.map(g => `
+                  <option value="${escapeHtml(g.name)}" ${d.governorate === g.name ? 'selected' : ''}>${escapeHtml(g.name)}</option>
+                `).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-sm text-teal-950 mb-5">
+            ${cat.icon} <strong>${escapeHtml(cat.name)}:</strong> ${escapeHtml(cat.shortDesc)}
+          </div>
+
+          <div class="mb-6">
+            <label for="bk-custom-desc" class="block text-sm font-bold text-slate-800 mb-1">وصف مختصر لمشكلتك أو استفسارك (اختياري — أو اتركه فارغاً لاستفسار عام):</label>
+            <textarea
+              id="bk-custom-desc"
+              rows="3"
+              oninput="handleBookingFieldChange('customProcedureDescription', this.value)"
+              placeholder="مثال: عندي استفسار بخصوص تسجيل شقة / تجديد رخصة / فهم موقف ملف تأميني..."
+              class="textarea-field"
+            >${escapeHtml(d.customProcedureDescription)}</textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="button" id="btn-step-1-next" onclick="goToBookingStep(2)" class="btn btn-primary px-8">
+              التالي: مشاهدة الخبراء المتخصصين ←
+            </button>
+          </div>
+        `;
+      } else if (step === 2) {
+        const matchingRetirees = state.retirees.filter(r =>
+          r.isAvailable && r.categoryId === d.categoryId
+        );
+
+        stepBodyHtml = `
+          <h2 class="text-xl font-extrabold text-slate-900 m-0 mb-2">الخطوة ٢: اختر الخبير المتخصص في «${escapeHtml(cat.name)}»</h2>
+          <p class="text-sm text-slate-600 m-0 mb-4">
+            تعرّف على خبرة كل خبير السابقة وتقييماته وطريقة تقديم الجلسة:
+          </p>
+
+          <div class="grid-cards grid-cards-2 mb-6">
+            ${matchingRetirees.length ? matchingRetirees.map(r => {
+              const isSelected = r.id === d.retireeId;
+              const isFree = Number(r.priceRemote) === 0 && Number(r.priceInPerson) === 0;
+              return `
+                <div
+                  onclick="selectBookingRetireeCard('${r.id}')"
+                  class="p-4 rounded-xl border-2 cursor-pointer transition ${isSelected ? 'border-teal-700 bg-teal-50/50' : 'border-slate-200 bg-white hover:border-slate-300'}"
+                >
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <div>
+                      <div class="font-extrabold text-base text-slate-900">${escapeHtml(r.name)}</div>
+                      <div class="text-xs font-bold text-teal-800">${escapeHtml(r.formerRole)}</div>
+                    </div>
+                    <span class="badge ${isSelected ? 'badge-teal' : 'badge-slate'} text-xs">
+                      ${isSelected ? '✓ تم الاختيار' : 'اختر الخبير'}
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-700 m-0 mb-2">${escapeHtml(r.bio)}</p>
+                  <div class="text-xs text-slate-600 mb-3">
+                    📍 ${escapeHtml(r.governorates.join('، '))} • ⭐ ${r.rating ? r.rating + ' (' + r.reviewsCount + ' تقييم)' : 'خبير جديد'}
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-slate-200 text-xs">
+                    <span>جلسة أونلاين: <strong>${isFree ? 'مجانية' : formatCurrency(r.priceRemote)}</strong></span>
+                    ${Number(r.priceInPerson) > 0 ? `<span>مقابلة / مرافقة حضورية: <strong class="text-teal-800">${formatCurrency(r.priceInPerson)}</strong></span>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('') : `<div class="card border border-amber-200 bg-amber-50 text-amber-900">لا يوجد خبراء متاحون حالياً في هذا المجال. يمكنك العودة للخطوة الأولى واختيار «جهات ومصالح أخرى».</div>`}
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" onclick="goToBookingStep(1)" class="btn btn-secondary">
+              → السابق
+            </button>
+            <button type="button" id="btn-step-2-next" onclick="goToBookingStep(3)" class="btn btn-primary px-8">
+              التالي: نوع الجلسة والموعد ←
+            </button>
+          </div>
+        `;
+      } else if (step === 3) {
+        const slots = getAvailableTimeSlotsForBooking(ret, d.date);
+        const supportsInPerson = Number(ret.priceInPerson) > 0 && (ret.governorates || []).includes(d.governorate);
+
+        stepBodyHtml = `
+          <h2 class="text-xl font-extrabold text-slate-900 m-0 mb-2">الخطوة ٣: اختر نوع الجلسة والموعد المناسب</h2>
+          <p class="text-sm text-slate-600 m-0 mb-5">
+            أيام إتاحة الخبير <strong>${escapeHtml(ret.name)}</strong>: ${escapeHtml((ret.availableDays || []).join('، '))}.
+          </p>
+
+          <div class="mb-5">
+            <label for="bk-mode" class="block text-sm font-bold text-slate-800 mb-1">طريقة تقديم الجلسة:</label>
+            <select id="bk-mode" onchange="handleBookingFieldChange('assistanceMode', this.value)" class="select-field">
+              <option value="remote" ${d.assistanceMode === 'remote' ? 'selected' : ''}>💻 جلسة استشارة وتوجيه أونلاين / هاتفياً (${Number(ret.priceRemote) === 0 ? 'مجانية' : formatCurrency(ret.priceRemote)})</option>
+              ${supportsInPerson ? `
+                <option value="in_person" ${d.assistanceMode === 'in_person' ? 'selected' : ''}>🤝 مقابلة / مرافقة حضورية في ${escapeHtml(d.governorate)} (${formatCurrency(ret.priceInPerson)})</option>
+              ` : ''}
+            </select>
+            ${!supportsInPerson && Number(ret.priceInPerson) > 0 ? `
+              <p class="text-xs text-slate-500 mt-1 mb-0">المقابلة الحضورية لهذا الخبير متاحة في: ${escapeHtml(ret.governorates.join('، '))}، بينما الجلسة الأونلاين متاحة لجميع المحافظات.</p>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+            <div>
+              <label for="bk-date" class="block text-sm font-bold text-slate-800 mb-1">التاريخ المناسب:</label>
+              <input
+                id="bk-date"
+                type="date"
+                min="${getTodayISODate()}"
+                value="${escapeHtml(d.date)}"
+                onchange="handleBookingFieldChange('date', this.value)"
+                class="input-field"
+              />
+            </div>
+
+            <div>
+              <label for="bk-timeslot" class="block text-sm font-bold text-slate-800 mb-1">الفترة الزمنية المتاحة:</label>
+              <select id="bk-timeslot" onchange="handleBookingFieldChange('timeSlot', this.value)" class="select-field">
+                ${slots.length ? slots.map(s => `
+                  <option value="${escapeHtml(s)}" ${d.timeSlot === s ? 'selected' : ''}>${escapeHtml(s)}</option>
+                `).join('') : `<option value="">لا توجد فترات متاحة في هذا اليوم — اختر تاريخاً آخر</option>`}
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <label for="bk-meeting-notes" class="block text-sm font-bold text-slate-800 mb-1">
+              ${d.assistanceMode === 'remote' ? 'تفضيل التواصل للجلسة الأونلاين (اختياري):' : 'مكان المقابلة المقترح (اختياري):'}
+            </label>
+            <input
+              id="bk-meeting-notes"
+              type="text"
+              value="${escapeHtml(d.meetingNotes)}"
+              oninput="handleBookingFieldChange('meetingNotes', this.value)"
+              placeholder="${d.assistanceMode === 'remote' ? 'مثال: مكالمة هاتفية أو واتساب' : 'مثال: أمام مقر الجهة أو مكان عام قريب'}"
+              class="input-field"
+            />
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" onclick="goToBookingStep(2)" class="btn btn-secondary">
+              → السابق
+            </button>
+            <button type="button" id="btn-step-3-next" onclick="goToBookingStep(4)" class="btn btn-primary px-8">
+              التالي: بيانات التواصل ←
+            </button>
+          </div>
+        `;
+      } else if (step === 4) {
+        stepBodyHtml = `
+          <h2 class="text-xl font-extrabold text-slate-900 m-0 mb-2">الخطوة ٤: بيانات التواصل اللازمة</h2>
+          <p class="text-sm text-slate-600 m-0 mb-4">
+            أدخل اسمك ورقم هاتفك ليتمكن الخبير من التواصل معك في موعد الجلسة. <strong>لا نطلب الرقم القومي أو أي مستندات.</strong>
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+            <div>
+              <label for="bk-cust-name" class="block text-sm font-bold text-slate-800 mb-1">الاسم: <span class="text-red-600">*</span></label>
+              <input
+                id="bk-cust-name"
+                type="text"
+                value="${escapeHtml(d.customerName)}"
+                oninput="handleBookingFieldChange('customerName', this.value)"
+                placeholder="مثال: أحمد محمد"
+                class="input-field"
+              />
+            </div>
+
+            <div>
+              <label for="bk-cust-phone" class="block text-sm font-bold text-slate-800 mb-1">رقم الموبايل (١١ رقماً): <span class="text-red-600">*</span></label>
+              <input
+                id="bk-cust-phone"
+                type="tel"
+                dir="ltr"
+                value="${escapeHtml(d.customerPhone)}"
+                oninput="handleBookingFieldChange('customerPhone', this.value)"
+                placeholder="01012345678"
+                class="input-field text-right"
+              />
+            </div>
+          </div>
+
+          ${fee > 0 ? `
+            <div class="mb-5">
+              <label for="bk-payment-select" class="block text-sm font-bold text-slate-800 mb-1">طريقة الدفع المفضلة (${formatCurrency(fee)}):</label>
+              <select id="bk-payment-select" onchange="handleBookingFieldChange('paymentMethod', this.value)" class="select-field">
+                <option value="cash" ${d.paymentMethod === 'cash' ? 'selected' : ''}>💵 نقداً عند المقابلة (كاش)</option>
+                <option value="instapay" ${d.paymentMethod === 'instapay' ? 'selected' : ''}>📱 إنستا باي InstaPay (محاكاة تجريبية)</option>
+                <option value="wallet" ${d.paymentMethod === 'wallet' ? 'selected' : ''}>👛 محفظة إلكترونية (محاكاة تجريبية)</option>
+              </select>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" onclick="goToBookingStep(3)" class="btn btn-secondary">
+              → السابق
+            </button>
+            <button type="button" id="btn-step-4-next" onclick="goToBookingStep(5)" class="btn btn-primary px-8">
+              التالي: مراجعة وتأكيد الحجز ←
+            </button>
+          </div>
+        `;
+      } else if (step === 5) {
+        stepBodyHtml = `
+          <h2 class="text-xl font-extrabold text-slate-900 m-0 mb-2">الخطوة ٥: مراجعة بيانات الحجز والتأكيد</h2>
+          <p class="text-sm text-slate-600 m-0 mb-4">راجع تفاصيل جلستك مع الخبير قبل التأكيد.</p>
+
+          <div class="card bg-slate-50 border border-slate-200 mb-5 space-y-2.5 text-sm">
+            <div class="flex flex-wrap justify-between gap-2 pb-2 border-b border-slate-200">
+              <span class="text-slate-500 font-bold">المجال / الجهة:</span>
+              <strong class="text-slate-900">${cat.icon} ${escapeHtml(cat.name)}</strong>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 pb-2 border-b border-slate-200">
+              <span class="text-slate-500 font-bold">موضوع الاستفسار:</span>
+              <strong class="text-slate-900">${escapeHtml(d.customProcedureDescription.trim() || 'استفسار عام')}</strong>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 pb-2 border-b border-slate-200">
+              <span class="text-slate-500 font-bold">الخبير:</span>
+              <strong class="text-teal-800">${escapeHtml(ret.name)}</strong>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 pb-2 border-b border-slate-200">
+              <span class="text-slate-500 font-bold">نوع الجلسة والمحافظة:</span>
+              <strong class="text-slate-900">${escapeHtml(getAssistanceModeLabel(d.assistanceMode))} — ${escapeHtml(d.governorate)}</strong>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 pb-2 border-b border-slate-200">
+              <span class="text-slate-500 font-bold">الموعد:</span>
+              <strong class="text-slate-900">${escapeHtml(d.date)} | ${escapeHtml(d.timeSlot)}</strong>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 pb-2 border-b border-slate-200">
+              <span class="text-slate-500 font-bold">بيانات التواصل:</span>
+              <strong class="text-slate-900">${escapeHtml(d.customerName)} (${escapeHtml(d.customerPhone)})</strong>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2 pt-1">
+              <span class="text-slate-800 font-extrabold">تكلفة الجلسة:</span>
+              <strong class="text-xl text-teal-800">${fee === 0 ? 'مجانية (0 ج.م)' : formatCurrency(fin.gross)}</strong>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-300 bg-white cursor-pointer mb-6">
+            <input
+              id="bk-policy-agree"
+              type="checkbox"
+              ${d.policyAgreed ? 'checked' : ''}
+              onchange="handleBookingFieldChange('policyAgreed', this.checked)"
+              class="mt-1 w-5 h-5 accent-teal-700 cursor-pointer"
+            />
+            <span class="text-xs text-slate-700 font-bold">
+              أؤكد رغبتي في حجز هذه الجلسة للتوجيه والفهم من الخبير، وأتفهم أن المنصة مستقلة وليست جهة حكومية وأن هذه نسخة تجريبية.
+            </span>
+          </label>
+
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" onclick="goToBookingStep(4)" class="btn btn-secondary">
+              → تعديل البيانات
+            </button>
+            <button type="button" id="btn-confirm-booking" onclick="submitConfirmedBooking()" class="btn btn-success px-8 text-base">
+              ✅ تأكيد الحجز الآن
+            </button>
+          </div>
+        `;
+      } else if (step === 6) {
+        const confirmedBk = state.bookings.find(b => b.reference === d.confirmedBookingRef) || state.bookings[0];
+        stepBodyHtml = `
+          <div class="text-center py-6">
+            <div class="w-16 h-16 rounded-full bg-green-100 text-green-800 flex items-center justify-center text-3xl mx-auto mb-3 font-extrabold">
+              ✓
+            </div>
+            <span class="badge badge-green mb-2">تم إرسال طلب الحجز للخبير بنجاح</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 m-0 mb-2">شكراً لك يا ${escapeHtml(confirmedBk.customerName)}!</h2>
+            <p class="text-sm text-slate-600 max-w-xl mx-auto mb-5">
+              تم إرسال طلب جلستك إلى الخبير <strong>${escapeHtml(confirmedBk.retireeName)}</strong> للتأكيد.
+            </p>
+
+            <div class="max-w-md mx-auto p-4 rounded-2xl bg-teal-50 border-2 border-teal-600 mb-6">
+              <div class="text-xs text-teal-800 font-bold mb-1">الرقم المرجعي للحجز:</div>
+              <div id="confirmed-booking-ref" class="text-2xl font-extrabold text-teal-950 tracking-wider mb-2" dir="ltr">
+                ${escapeHtml(confirmedBk.reference)}
+              </div>
+              <button type="button" onclick="copyTextSafe('${escapeHtml(confirmedBk.reference)}', 'رقم الحجز')" class="btn btn-outline text-xs py-1.5 px-3">
+                📋 نسخ الرقم المرجعي
+              </button>
+            </div>
+
+            <div class="max-w-lg mx-auto text-right card bg-slate-50 mb-6 text-xs space-y-1.5">
+              <div><strong>المجال:</strong> ${escapeHtml(confirmedBk.procedureTitle)}</div>
+              <div><strong>الاستفسار:</strong> ${escapeHtml(confirmedBk.customNotes)}</div>
+              <div><strong>الخبير:</strong> ${escapeHtml(confirmedBk.retireeName)}</div>
+              <div><strong>الموعد:</strong> ${escapeHtml(confirmedBk.date)} (${escapeHtml(confirmedBk.timeSlot)})</div>
+              <div><strong>التكلفة:</strong> ${confirmedBk.assistanceFee === 0 ? 'مجانية' : formatCurrency(confirmedBk.assistanceFee)}</div>
+              <div><strong>الحالة:</strong> ${getStatusBadgeHtml(confirmedBk.status)}</div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3">
+              <button type="button" id="btn-go-customer-dashboard" onclick="switchCustomerTab('dashboard')" class="btn btn-primary px-6">
+                🗓️ عرض الحجز في «حجوزاتي»
+              </button>
+              <button type="button" onclick="switchRole('retiree')" class="btn btn-accent px-5">
+                👨‍💼 افتح بوابة الخبير لقبول الطلب
+              </button>
+              <button type="button" onclick="startNewBookingFlow()" class="btn btn-secondary">
+                + حجز جلسة جديدة
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="mb-6">
+          <h1 class="text-2xl font-extrabold text-slate-900 m-0 mb-1">حجز جلسة مع خبير</h1>
+          <p class="text-sm text-slate-600 m-0">خطوات بسيطة وسريعة للتواصل مع خبير متخصص</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="flex flex-wrap gap-1.5 mb-6" aria-label="مراحل الحجز">
+          ${stepTitles.map(st => {
+            const cls = st.num === step ? 'active' : st.num < step ? 'done' : '';
+            const canClick = st.num < step && step !== 6;
+            return `
+              <button
+                type="button"
+                ${canClick ? `onclick="goToBookingStep(${st.num})"` : 'disabled'}
+                class="step-pill ${cls} ${canClick ? 'cursor-pointer' : 'cursor-default'}"
+              >
+                <span>${escapeHtml(st.label)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="card">
+          ${stepBodyHtml}
+        </div>
+      `;
+    }
+
+    function handleBookingCategoryChange(catId) {
+      state.bookingDraft.categoryId = catId;
+      const proc = getProcedureByCategoryId(catId);
+      if (proc) state.bookingDraft.procedureId = proc.id;
+      reconcileDraftRetiree();
+      saveState();
+      renderApp();
+    }
+
+    function handleBookingFieldChange(field, value) {
+      state.bookingDraft[field] = value;
+      if (field === 'governorate') {
+        const ret = getRetireeById(state.bookingDraft.retireeId);
+        if (ret && !(ret.governorates || []).includes(value)) {
+          state.bookingDraft.assistanceMode = 'remote';
+        }
+        saveState();
+        renderApp();
+        return;
+      }
+      if (field === 'assistanceMode') {
+        saveState();
+        renderApp();
+        return;
+      }
+      if (field === 'date') {
+        const ret = getRetireeById(state.bookingDraft.retireeId);
+        const available = getAvailableTimeSlotsForBooking(ret, value);
+        if (!available.includes(state.bookingDraft.timeSlot)) state.bookingDraft.timeSlot = available[0] || '';
+        saveState();
+        renderApp();
+        return;
+      }
+      saveState();
+    }
+
+    function selectBookingRetireeCard(retId) {
+      state.bookingDraft.retireeId = retId;
+      const ret = getRetireeById(retId);
+      if (ret) {
+        if (!(ret.governorates || []).includes(state.bookingDraft.governorate)) {
+          state.bookingDraft.assistanceMode = 'remote';
+        }
+        if (ret.timeSlots && ret.timeSlots.length) {
+          const available = getAvailableTimeSlotsForBooking(ret, state.bookingDraft.date);
+          state.bookingDraft.timeSlot = available[0] || '';
+        }
+      }
+      saveState();
+      renderApp();
+    }
+
+    function containsNationalIdPattern(str) {
+      if (!str) return false;
+      const normalized = String(str).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+      return /\b[23]\d{13}\b/.test(normalized) || /\d{14}/.test(normalized);
+    }
+
+    function normalizeEgyptianPhone(phoneStr) {
+      if (!phoneStr) return '';
+      return String(phoneStr)
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .replace(/[\s\-()]/g, '');
+    }
+
+    function getRetireeStrict(id) { return state.retirees.find(r => r.id === id) || null; }
+
+    function isRetireeEligibleForDraft(r, d) {
+      return !!r && !!r.isAvailable && r.categoryId === d.categoryId;
+    }
+
+    function validateBookingDraft(d) {
+      const r = getRetireeStrict(d.retireeId);
+      if (!isRetireeEligibleForDraft(r, d)) return 'يرجى اختيار خبير متاح في المجال المحدد.';
+      if (!d.date || d.date < getTodayISODate()) return 'يرجى اختيار تاريخ صالح (اليوم أو بعده).';
+      if (!d.timeSlot || !getAvailableTimeSlotsForBooking(r, d.date).includes(d.timeSlot)) return 'الموعد المختار غير متاح. اختر تاريخاً وفترة متاحة.';
+      return null;
+    }
+
+    function reconcileDraftRetiree() {
+      const d = state.bookingDraft;
+      if (!isRetireeEligibleForDraft(getRetireeStrict(d.retireeId), d)) {
+        const firstMatch = state.retirees.find(r => r.isAvailable && r.categoryId === d.categoryId);
+        d.retireeId = firstMatch ? firstMatch.id : '';
+        d.timeSlot = firstMatch && firstMatch.timeSlots ? firstMatch.timeSlots[0] : '';
+      }
+    }
+
+    function goToBookingStep(targetStep) {
+      const d = state.bookingDraft;
+      const currentStep = Number(d.step || 1);
+
+      if (targetStep > currentStep + 1) return;
+      if (targetStep > currentStep) {
+        if (currentStep === 1) {
+          if (containsNationalIdPattern(d.customProcedureDescription)) {
+            showToast('تنبيه خصوصية: يرجى عدم كتابة رقم البطاقة الشخصية في الوصف.', 'error');
+            return;
+          }
+          reconcileDraftRetiree();
+        }
+        if (currentStep === 2) {
+          if (!isRetireeEligibleForDraft(getRetireeStrict(d.retireeId), d)) {
+            showToast('يرجى اختيار خبير من القائمة للمتابعة.', 'error');
+            return;
+          }
+        }
+        if (currentStep === 3) {
+          if (!d.date || d.date < getTodayISODate()) {
+            showToast('يرجى اختيار تاريخ صالح للموعد.', 'error');
+            return;
+          }
+          const selectedRetiree = getRetireeById(d.retireeId);
+          const availableSlots = getAvailableTimeSlotsForBooking(selectedRetiree, d.date);
+          if (!d.timeSlot || !availableSlots.includes(d.timeSlot)) {
+            showToast('الفترة المختارة غير متاحة في هذا اليوم. اختر تاريخاً وفترة متاحة.', 'error');
+            return;
+          }
+        }
+        if (currentStep === 4) {
+          const name = (d.customerName || '').trim();
+          const phone = normalizeEgyptianPhone(d.customerPhone);
+          if (name.length < 3) {
+            showToast('يرجى إدخال الاسم بشكل صحيح.', 'error');
+            return;
+          }
+          if (!/^01[0125]\d{8}$/.test(phone)) {
+            showToast('يرجى إدخال رقم موبايل مصري صحيح مكون من ١١ رقماً.', 'error');
+            return;
+          }
+          d.customerPhone = phone;
+        }
+      }
+
+      state.bookingDraft.step = targetStep;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function submitConfirmedBooking() {
+      const d = state.bookingDraft;
+      if (Number(d.step) === 6) return;
+      if (!d.policyAgreed) {
+        showToast('يرجى تحديد مربع الموافقة قبل تأكيد الحجز.', 'error');
+        return;
+      }
+
+      const draftError = validateBookingDraft(d);
+      if (draftError) { showToast(draftError, 'error'); return; }
+
+      const cat = getCategoryById(d.categoryId);
+      const proc = getProcedureByCategoryId(d.categoryId);
+      const ret = getRetireeStrict(d.retireeId);
+      const fee = getEffectiveBookingPrice(proc, ret, d.assistanceMode);
+      const fin = calculateFinancialsForFee(fee);
+      const year = new Date().getFullYear();
+      let randomNum;
+      let ref;
+      do {
+        randomNum = Math.floor(1000 + Math.random() * 9000);
+        ref = `SND-${year}-${randomNum}`;
+      } while (state.bookings.some(b => b.reference === ref));
+
+      const newBooking = {
+        id: 'bk-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        reference: ref,
+        customerName: (d.customerName || 'مواطن تجريبي').trim(),
+        customerPhone: normalizeEgyptianPhone(d.customerPhone) || '01000000000',
+        categoryId: d.categoryId,
+        procedureId: proc.id,
+        procedureTitle: cat.name,
+        customNotes: (d.customProcedureDescription || '').trim() || 'استفسار عام',
+        governorate: d.governorate,
+        assistanceMode: d.assistanceMode,
+        retireeId: ret.id,
+        retireeName: ret.name,
+        date: d.date,
+        timeSlot: d.timeSlot,
+        meetingNotes: d.meetingNotes || 'يتم التنسيق هاتفياً',
+        assistanceFee: fin.gross,
+        commissionRate: fin.commissionRate,
+        commissionAmount: fin.commissionAmount,
+        retireeEarnings: fin.retireeEarnings,
+        isCustomQuote: !!proc.isCustomQuote,
+        paymentMethod: fee === 0 ? 'free' : d.paymentMethod,
+        status: 'pending',
+        createdAt: getTodayISODate()
+      };
+
+      state.bookings.unshift(newBooking);
+      state.ui.activeRetireeId = ret.id;
+      state.bookingDraft.confirmedBookingRef = ref;
+      state.bookingDraft.policyAgreed = false;
+      state.bookingDraft.step = 6;
+      saveState();
+      showToast('تم تأكيد حجزك بنجاح! الرقم المرجعي: ' + ref, 'success');
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startNewBookingFlow() {
+      state.bookingDraft.step = 1;
+      state.bookingDraft.confirmedBookingRef = null;
+      state.bookingDraft.policyAgreed = false;
+      saveState();
+      renderApp();
+    }
+
+    // =========================================================================
+    // 11. CUSTOMER DASHBOARD (My Bookings, Cancellation, Support)
+    // =========================================================================
+    function renderCustomerDashboard() {
+      const bookings = state.bookings || [];
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h1 class="text-2xl font-extrabold text-slate-900 m-0 mb-1">حجوزاتي والدعم</h1>
+            <p class="text-sm text-slate-600 m-0">تابع حالة جلساتك مع الخبراء أو اطلب إلغاء الحجز أو الدعم.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="startJourneyFromHome()" class="btn btn-primary text-sm">
+              + حجز جلسة جديدة
+            </button>
+            <button type="button" onclick="openComplaintModal('')" class="btn btn-outline text-sm">
+              🛟 تقديم شكوى أو طلب دعم
+            </button>
+          </div>
+        </div>
+
+        ${bookings.length === 0 ? `
+          <div class="card text-center py-12">
+            <div class="text-4xl mb-2">🗓️</div>
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-2">لا توجد حجوزات مسجلة حالياً</h2>
+            <p class="text-sm text-slate-600 mb-4">اختر المجال وتواصل مع خبير متخصص لمساعدتك.</p>
+            <button type="button" onclick="startJourneyFromHome()" class="btn btn-primary">
+              تواصل مع خبير الآن
+            </button>
+          </div>
+        ` : `
+          <div class="space-y-4">
+            ${bookings.map(b => {
+              const canCancel = b.status === 'pending' || b.status === 'confirmed';
+              return `
+                <div class="card" id="cust-booking-card-${escapeHtml(b.reference)}">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
+                    <div class="flex items-center gap-2">
+                      <span class="font-extrabold text-teal-900 bg-teal-50 border border-teal-200 px-3 py-1 rounded-lg text-sm" dir="ltr">
+                        ${escapeHtml(b.reference)}
+                      </span>
+                      ${getStatusBadgeHtml(b.status)}
+                    </div>
+                    <div class="text-xs text-slate-500">تاريخ الطلب: ${escapeHtml(b.createdAt)}</div>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div class="md:col-span-2">
+                      <h3 class="text-lg font-extrabold text-slate-900 m-0 mb-1">${escapeHtml(b.procedureTitle)}</h3>
+                      <div class="text-xs text-slate-700 space-y-1">
+                        <div>👨‍💼 <strong>الخبير:</strong> ${escapeHtml(b.retireeName)}</div>
+                        <div>📍 <strong>نوع الجلسة والمحافظة:</strong> ${escapeHtml(getAssistanceModeLabel(b.assistanceMode))} — ${escapeHtml(b.governorate)}</div>
+                        <div>🗓️ <strong>الموعد:</strong> ${escapeHtml(b.date)} | ${escapeHtml(b.timeSlot)}</div>
+                        <div>👤 <strong>العميل:</strong> ${escapeHtml(b.customerName)} (${escapeHtml(b.customerPhone)})</div>
+                        ${b.customNotes ? `<div>💬 <strong>الاستفسار:</strong> ${escapeHtml(b.customNotes)}</div>` : ''}
+                      </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col justify-between">
+                      <div>
+                        <div class="text-xs text-slate-500 font-bold">تكلفة الجلسة:</div>
+                        <div class="text-xl font-extrabold text-teal-800">${b.assistanceFee === 0 ? 'مجانية' : formatCurrency(b.assistanceFee)}</div>
+                        ${b.assistanceFee > 0 ? `
+                          <div class="text-xs text-slate-600 mt-1">
+                            طريقة الدفع: <strong>${escapeHtml(getPaymentMethodLabel(b.paymentMethod))}</strong>
+                          </div>
+                        ` : ''}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" onclick="openBookingDetailsModal('${b.id}')" class="btn btn-secondary text-xs py-2 px-3">
+                        📄 تفاصيل الحجز
+                      </button>
+                      <button type="button" onclick="openComplaintModal('${escapeHtml(b.reference)}')" class="btn btn-outline text-xs py-2 px-3">
+                        🛟 إبلاغ عن مشكلة / دعم
+                      </button>
+                    </div>
+                    ${canCancel ? `
+                      <button type="button" onclick="cancelCustomerBooking('${b.id}')" class="btn btn-danger text-xs py-2 px-3">
+                        ✖ إلغاء الحجز
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function cancelCustomerBooking(bookingId) {
+      const bk = state.bookings.find(b => b.id === bookingId);
+      if (!bk) return;
+      if (!['pending', 'confirmed'].includes(bk.status)) { showToast('لا يمكن إلغاء حجز في حالته الحالية.', 'error'); return; }
+      if (typeof window.confirm === 'function' && !window.confirm('هل تريد إلغاء الحجز ' + bk.reference + '؟')) return;
+      bk.status = 'cancelled';
+      saveState();
+      showToast('تم إلغاء الحجز رقم ' + bk.reference + '.', 'warning');
+      renderApp();
+    }
+
+    function openBookingDetailsModal(bookingId) {
+      const bk = state.bookings.find(b => b.id === bookingId);
+      if (!bk) return;
+      openModal(`
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+          <h3 class="text-lg font-extrabold text-slate-900 m-0">تفاصيل الحجز ${escapeHtml(bk.reference)}</h3>
+          <button type="button" onclick="closeModal()" class="btn btn-secondary text-xs py-1 px-2.5">إغلاق ✕</button>
+        </div>
+        <div class="space-y-3 text-sm">
+          <div><strong>المجال:</strong> ${escapeHtml(bk.procedureTitle)}</div>
+          <div><strong>موضوع الاستفسار:</strong> ${escapeHtml(bk.customNotes || 'استفسار عام')}</div>
+          <div><strong>الخبير:</strong> ${escapeHtml(bk.retireeName)}</div>
+          <div><strong>الموعد:</strong> ${escapeHtml(bk.date)} — ${escapeHtml(bk.timeSlot)}</div>
+          <div><strong>طريقة التواصل / اللقاء:</strong> ${escapeHtml(bk.meetingNotes)}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold mb-1">تفصيل التكلفة:</div>
+            <div>• تكلفة الجلسة: <strong>${bk.assistanceFee === 0 ? 'مجانية (0 ج.م)' : formatCurrency(bk.assistanceFee)}</strong></div>
+            ${bk.assistanceFee > 0 ? `
+              <div>• صافي مستحقات الخبير (${100 - bk.commissionRate}%): <strong>${formatCurrency(bk.retireeEarnings)}</strong></div>
+              <div>• عمولة المنصة (${bk.commissionRate}%): <strong>${formatCurrency(bk.commissionAmount)}</strong></div>
+            ` : ''}
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 12. TRUST, PRIVACY, AND LEGAL BOUNDARIES VIEW
+    // =========================================================================
+    function renderCustomerLegal() {
+      return `
+        <div class="mb-6">
+          <h1 class="text-2xl font-extrabold text-slate-900 m-0 mb-1">ميثاق الثقة، الخصوصية، والحدود القانونية</h1>
+          <p class="text-sm text-slate-600 m-0">التزامات منصة «${escapeHtml(state.brand.name)}» لحماية المواطنين والخبراء والعمل في إطار القانون المصري.</p>
+        </div>
+
+        <div class="grid-cards grid-cards-2 mb-6">
+          <div class="card border-r-4 border-r-red-600">
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-3">🚫 ضوابط العمل الأساسية</h2>
+            <ul class="m-0 pr-5 space-y-2 text-sm text-slate-700">
+              <li><strong>منصة مستقلة وليست حكومية:</strong> «${escapeHtml(state.brand.name)}» منصة للتواصل مع الخبراء وأصحاب المعاشات لتقديم التوجيه والمساعدة، وليست جهة حكومية.</li>
+              <li><strong>عدم ضمان القرارات الرسمية:</strong> القرار النهائي في أي معاملة يعود حصرياً للجهة الحكومية المختصة وفق القانون.</li>
+              <li><strong>الالتزام الكامل بالقانون:</strong> يُحظر تماماً الوعد بتخطي الطوابير أو أي ممارسات مخالفة للقانون.</li>
+            </ul>
+          </div>
+
+          <div class="card border-r-4 border-r-teal-700">
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-3">🤝 أشكال المساعدة المتاحة</h2>
+            <ul class="m-0 pr-5 space-y-2.5 text-sm text-slate-700">
+              <li><strong>١. جلسة استشارة وتوجيه أونلاين:</strong> مكالمة صوتية أو مرئية مع خبير عمل في الجهة المختصة للإجابة على استفساراتك ومساعدتك على فهم موقفك.</li>
+              <li><strong>٢. مقابلة أو مرافقة حضورية:</strong> يتواجد الخبير معك لتقديم التوجيه الشخصي في إطار القانون.</li>
+              <li><strong>٣. جلسات الإرشاد الديني العام:</strong> جلسات استماع وإرشاد عام متاحة مجاناً بخصوصية واحترام.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-2">🔒 سياسة الخصوصية وحماية البيانات</h2>
+          <p class="text-sm text-slate-700 m-0">
+            نجمع فقط الحد الأدنى من بيانات التواصل (الاسم ورقم الهاتف) لترتيب الجلسة مع الخبير، ولا نطلب الرقم القومي أو صور المستندات الشخصية.
+          </p>
+        </div>
+      `;
+    }
+
+    function openLegalSummaryModal() {
+      openModal(`
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+          <h3 class="text-lg font-extrabold text-slate-900 m-0">الضوابط القانونية وإخلاء المسؤولية</h3>
+          <button type="button" onclick="closeModal()" class="btn btn-secondary text-xs py-1 px-2.5">إغلاق ✕</button>
+        </div>
+        <div class="space-y-3 text-sm text-slate-700">
+          <p class="m-0"><strong>١. استقلالية المنصة:</strong> منصة «${escapeHtml(state.brand.name)}» منصة مستقلة لربط المواطنين بالخبراء وأصحاب المعاشات وليست جهة حكومية.</p>
+          <p class="m-0"><strong>٢. فصل الرسوم:</strong> الأسعار الموضحة هي أتعاب جلسة التوجيه أو المرافقة فقط ولا تشمل أي رسوم حكومية رسمية.</p>
+          <p class="m-0"><strong>٣. بيانات تجريبية:</strong> الأسماء والتقييمات والحجوزات في هذا النموذج بيانات محاكاة للعرض.</p>
+        </div>
+      `);
+    }
+
+    function confirmResetDemoData() {
+      openModal(`
+        <h3 class="text-lg font-extrabold text-slate-900 m-0 mb-2">إعادة ضبط البيانات التجريبية؟</h3>
+        <p class="text-sm text-slate-600 mb-5">سيؤدي ذلك إلى إرجاع البيانات الافتراضية للنسخة التجريبية.</p>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="btn btn-secondary">تراجع</button>
+          <button type="button" id="btn-confirm-reset-modal" onclick="resetDemoData()" class="btn btn-danger">نعم، أعد ضبط البيانات</button>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 13. EXPERT APPLICATION & CUSTOMER COMPLAINT MODALS
+    // =========================================================================
+    function openJoinRetireeModal() {
+      const activeGovs = state.governorates.filter(g => g.active);
+      openModal(`
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+          <h3 class="text-lg font-extrabold text-slate-900 m-0">طلب انضمام كخبير على المنصة</h3>
+          <button type="button" onclick="closeModal()" class="btn btn-secondary text-xs py-1 px-2.5">✕</button>
+        </div>
+        <div class="space-y-3 text-sm">
+          <div>
+            <label class="block font-bold mb-1">الاسم الكامل:</label>
+            <input id="join-ret-name" type="text" placeholder="مثال: أ. حسن عبد اللطيف" class="input-field" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold mb-1">السن:</label>
+              <input id="join-ret-age" type="number" min="45" max="85" value="61" class="input-field" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">رقم الموبايل:</label>
+              <input id="join-ret-phone" type="tel" dir="ltr" placeholder="01012345678" class="input-field text-right" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold mb-1">المحافظة:</label>
+              <select id="join-ret-gov" class="select-field">
+                ${activeGovs.map(g => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">سنوات الخبرة:</label>
+              <input id="join-ret-exp" type="number" min="5" max="50" value="25" class="input-field" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">المجال / الجهة التي تتخصص فيها:</label>
+            <select id="join-ret-category" class="select-field" required>
+              ${state.categories.map(c => `<option value="${c.id}">${c.icon} ${escapeHtml(c.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">الخبرة الوظيفية السابقة:</label>
+            <input id="join-ret-role" type="text" placeholder="مثال: مدير مكتب سابق بالتأمينات والمعاشات (بالمعاش)" class="input-field" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">إلغاء</button>
+            <button type="button" id="btn-submit-retiree-app" onclick="submitRetireeApplication()" class="btn btn-primary">إرسال طلب الانضمام</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function submitRetireeApplication() {
+      const name = (document.getElementById('join-ret-name')?.value || '').trim();
+      const ageRaw = (document.getElementById('join-ret-age')?.value || '').trim();
+      const age = ageRaw === '' ? NaN : Number(ageRaw);
+      const phone = normalizeEgyptianPhone(document.getElementById('join-ret-phone')?.value || '');
+      const gov = document.getElementById('join-ret-gov')?.value || 'القاهرة';
+      const expRaw = (document.getElementById('join-ret-exp')?.value || '').trim();
+      const exp = expRaw === '' ? NaN : Number(expRaw);
+      const role = (document.getElementById('join-ret-role')?.value || '').trim();
+      const categoryId = document.getElementById('join-ret-category')?.value || '';
+
+      if (!Number.isFinite(age) || age < 45 || age > 85) { showToast('يرجى إدخال عمر صحيح.', 'error'); return; }
+      if (name.length < 4 || !role || !categoryId) {
+        showToast('يرجى إدخال الاسم والخبرة الوظيفية السابقة.', 'error');
+        return;
+      }
+      if (!/^01[0125]\d{8}$/.test(phone)) {
+        showToast('يرجى إدخال رقم موبايل مصري صحيح مكون من ١١ رقماً.', 'error');
+        return;
+      }
+      if (!Number.isFinite(exp) || exp < 5 || exp > 50) { showToast('سنوات الخبرة يجب أن تكون بين ٥ و٥٠ سنة.', 'error'); return; }
+      if (state.retireeApplications.some(a => a.phone === phone && a.status === 'pending_review')) { showToast('يوجد طلب قيد المراجعة بنفس رقم الموبايل.', 'error'); return; }
+
+      state.retireeApplications.unshift({
+        id: 'app-' + Date.now(),
+        name: name.startsWith('أ.') || name.startsWith('م.') ? name : 'أ. ' + name,
+        age: age,
+        phone: phone,
+        governorate: gov,
+        formerRole: role,
+        yearsExp: exp,
+        categoryId: categoryId,
+        categories: [categoryId],
+        proposedInPersonFee: 250,
+        proposedRemoteFee: 100,
+        status: 'pending_review',
+        submittedAt: getTodayISODate()
+      });
+      saveState();
+      closeModal();
+      showToast('تم إرسال طلب الانضمام بنجاح! يمكن للإدارة اعتماده من لوحة الإدارة.', 'success');
+      renderApp();
+    }
+
+    function openComplaintModal(bookingRef) {
+      openModal(`
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
+          <h3 class="text-lg font-extrabold text-slate-900 m-0">تقديم شكوى أو طلب دعم</h3>
+          <button type="button" onclick="closeModal()" class="btn btn-secondary text-xs py-1 px-2.5">✕</button>
+        </div>
+        <div class="space-y-3 text-sm">
+          <div>
+            <label class="block font-bold mb-1">الرقم المرجعي للحجز (إن وجد):</label>
+            <input id="cmp-ref" type="text" dir="ltr" value="${escapeHtml(bookingRef || '')}" placeholder="SND-2026-XXXX" class="input-field text-right" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold mb-1">الاسم:</label>
+              <input id="cmp-name" type="text" placeholder="الاسم الكامل" class="input-field" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">رقم الموبايل:</label>
+              <input id="cmp-phone" type="tel" dir="ltr" placeholder="01012345678" class="input-field text-right" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">الموضوع:</label>
+            <input id="cmp-subject" type="text" placeholder="مثال: طلب تعديل موعد الجلسة" class="input-field" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">التفاصيل:</label>
+            <textarea id="cmp-details" rows="3" placeholder="اكتب رسالتك لفريق الدعم..." class="textarea-field"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">إلغاء</button>
+            <button type="button" id="btn-submit-complaint" onclick="submitCustomerComplaint()" class="btn btn-primary">إرسال</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function submitCustomerComplaint() {
+      const ref = (document.getElementById('cmp-ref')?.value || 'عام').trim();
+      const name = (document.getElementById('cmp-name')?.value || '').trim();
+      const phone = (document.getElementById('cmp-phone')?.value || '').trim();
+      const subject = (document.getElementById('cmp-subject')?.value || '').trim();
+      const details = (document.getElementById('cmp-details')?.value || '').trim();
+
+      if (!name || !subject || !details) {
+        showToast('يرجى إدخال الاسم والموضوع والتفاصيل.', 'error');
+        return;
+      }
+
+      state.complaints.unshift({
+        id: 'cmp-' + Date.now(),
+        bookingRef: ref || 'عام',
+        customerName: name,
+        customerPhone: phone || 'غير محدد',
+        subject: subject,
+        details: details,
+        status: 'open',
+        adminNote: '',
+        createdAt: getTodayISODate()
+      });
+      saveState();
+      closeModal();
+      showToast('تم تسجيل رسالتك بنجاح وستظهر في لوحة الإدارة.', 'success');
+      renderApp();
+    }
+
+    // =========================================================================
+    // 14. EXPERT PORTAL (بوابة الخبير)
+    // =========================================================================
+    function renderRetireePortal() {
+      const activeRet = getRetireeById(state.ui.activeRetireeId);
+      const metrics = computeRetireeMetrics(activeRet.id);
+      const myBookings = (state.bookings || []).filter(b => b.retireeId === activeRet.id);
+      const pendingList = myBookings.filter(b => b.status === 'pending');
+      const upcomingList = myBookings.filter(b => b.status === 'confirmed' || b.status === 'in_progress');
+      const historyList = myBookings.filter(b => b.status === 'completed' || b.status === 'cancelled');
+      const rTab = state.ui.retireeTab || 'requests';
+
+      return `
+        <div class="card bg-teal-900 text-white mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="badge badge-amber mb-2">بوابة الخبراء (بيانات تجريبية)</span>
+              <h1 class="text-2xl font-extrabold m-0">${escapeHtml(activeRet.name)}</h1>
+              <p class="text-xs text-teal-100 m-0 mt-1">${escapeHtml(activeRet.formerRole)} • المحافظات: ${escapeHtml(activeRet.governorates.join('، '))}</p>
+            </div>
+            <div class="bg-teal-950/60 p-3 rounded-xl border border-teal-600/40 min-w-[260px]">
+              <label for="retiree-portal-switcher" class="block text-xs font-bold text-teal-200 mb-1">تبديل حساب الخبير التجريبي للمعاينة:</label>
+              <select
+                id="retiree-portal-switcher"
+                onchange="handleActiveRetireeSwitch(this.value)"
+                class="select-field text-slate-900 py-1.5 text-sm"
+              >
+                ${state.retirees.map(r => {
+                  const pCount = state.bookings.filter(b => b.retireeId === r.id && b.status === 'pending').length;
+                  return `<option value="${r.id}" ${r.id === activeRet.id ? 'selected' : ''}>${escapeHtml(r.name)} (${pCount} طلب جديد)</option>`;
+                }).join('')}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-cards grid-cards-2 grid-cards-4 mb-6">
+          <div class="card border-r-4 border-r-amber-500">
+            <div class="text-xs text-slate-500 font-bold">طلبات واردة بانتظار موافقتك</div>
+            <div id="retiree-stat-pending" class="text-2xl font-extrabold text-amber-700 mt-1">${metrics.pendingCount}</div>
+            <div class="text-xs text-slate-500 mt-1">يمكنك قبولها أو الاعتذار عنها</div>
+          </div>
+          <div class="card border-r-4 border-r-blue-600">
+            <div class="text-xs text-slate-500 font-bold">جلسات قادمة / جارية</div>
+            <div id="retiree-stat-upcoming" class="text-2xl font-extrabold text-blue-800 mt-1">${metrics.upcomingCount}</div>
+            <div class="text-xs text-slate-500 mt-1">صافي متوقع: ${formatCurrency(metrics.expectedUpcomingNet)}</div>
+          </div>
+          <div class="card border-r-4 border-r-green-600">
+            <div class="text-xs text-slate-500 font-bold">جلسات مكتملة (في السجل الحالي)</div>
+            <div id="retiree-stat-completed" class="text-2xl font-extrabold text-green-800 mt-1">${metrics.completedCount}</div>
+            <div class="text-xs text-slate-500 mt-1">إجمالي سجل الخبير: ${activeRet.completedCount + metrics.completedCount}</div>
+          </div>
+          <div class="card border-r-4 border-r-teal-700">
+            <div class="text-xs text-slate-500 font-bold">صافي أرباح الجلسات المكتملة</div>
+            <div id="retiree-stat-earnings" class="text-2xl font-extrabold text-teal-800 mt-1">${formatCurrency(metrics.completedNetEarnings)}</div>
+            <div class="text-xs text-slate-500 mt-1">بعد خصم عمولة المنصة (${state.config.commissionRate}%)</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-6" role="tablist">
+          <button type="button" id="ret-tab-requests" onclick="switchRetireeTab('requests')" class="btn ${rTab === 'requests' ? 'btn-primary' : 'btn-secondary'} text-sm">
+            📥 الطلبات والجلسات (${myBookings.length})
+          </button>
+          <button type="button" id="ret-tab-profile" onclick="switchRetireeTab('profile')" class="btn ${rTab === 'profile' ? 'btn-primary' : 'btn-secondary'} text-sm">
+            👤 الملف الشخصي والأسعار
+          </button>
+          <button type="button" id="ret-tab-availability" onclick="switchRetireeTab('availability')" class="btn ${rTab === 'availability' ? 'btn-primary' : 'btn-secondary'} text-sm">
+            🗓️ إعدادات الإتاحة والمواعيد
+          </button>
+        </div>
+
+        ${rTab === 'requests' ? `
+          <section class="mb-8">
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-3">⏳ طلبات الجلسات الواردة (${pendingList.length})</h2>
+            ${pendingList.length === 0 ? `
+              <div class="card bg-slate-50 text-center py-6 text-sm text-slate-600">
+                لا توجد طلبات معلقة حالياً.
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${pendingList.map(b => `
+                  <div class="card border-2 border-amber-400 bg-amber-50/30" id="ret-pending-card-${escapeHtml(b.reference)}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-sm bg-white px-2.5 py-1 rounded border border-amber-300" dir="ltr">${escapeHtml(b.reference)}</span>
+                        ${getStatusBadgeHtml(b.status)}
+                      </div>
+                      <span class="text-sm font-extrabold text-teal-900">صافي ربحك: ${formatCurrency(b.retireeEarnings)}</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900 m-0 mb-1">${escapeHtml(b.procedureTitle)}</h3>
+                    <div class="text-xs text-slate-700 space-y-1 mb-4">
+                      <div>👤 <strong>المواطن:</strong> ${escapeHtml(b.customerName)} (${escapeHtml(b.customerPhone)})</div>
+                      <div>📍 <strong>نوع الجلسة:</strong> ${escapeHtml(getAssistanceModeLabel(b.assistanceMode))} — ${escapeHtml(b.governorate)}</div>
+                      <div>🗓️ <strong>الموعد:</strong> ${escapeHtml(b.date)} | ${escapeHtml(b.timeSlot)}</div>
+                      ${b.customNotes ? `<div>💬 <strong>استفسار العميل:</strong> ${escapeHtml(b.customNotes)}</div>` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" id="btn-ret-accept-${escapeHtml(b.reference)}" onclick="updateRetireeBookingStatus('${b.id}', 'confirmed')" class="btn btn-success text-xs py-2 px-4">
+                        ✓ قبول الطلب وتأكيد الموعد
+                      </button>
+                      <button type="button" id="btn-ret-reject-${escapeHtml(b.reference)}" onclick="updateRetireeBookingStatus('${b.id}', 'cancelled')" class="btn btn-danger text-xs py-2 px-4">
+                        ✕ اعتذار / رفض الطلب
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </section>
+
+          <section class="mb-8">
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-3">🚶 الجلسات المؤكدة والجارية (${upcomingList.length})</h2>
+            ${upcomingList.length === 0 ? `
+              <div class="card bg-slate-50 text-center py-6 text-sm text-slate-600">
+                لا توجد جلسات مؤكدة قادمة حالياً.
+              </div>
+            ` : `
+              <div class="space-y-3">
+                ${upcomingList.map(b => `
+                  <div class="card border-2 border-teal-600/40" id="ret-upcoming-card-${escapeHtml(b.reference)}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-sm bg-slate-100 px-2.5 py-1 rounded" dir="ltr">${escapeHtml(b.reference)}</span>
+                        ${getStatusBadgeHtml(b.status)}
+                      </div>
+                      <span class="text-sm font-extrabold text-teal-800">صافي ربحك: ${formatCurrency(b.retireeEarnings)}</span>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900 m-0 mb-1">${escapeHtml(b.procedureTitle)}</h3>
+                    <div class="text-xs text-slate-700 space-y-1 mb-4">
+                      <div>👤 <strong>المواطن:</strong> ${escapeHtml(b.customerName)} (${escapeHtml(b.customerPhone)})</div>
+                      <div>🗓️ <strong>الموعد:</strong> ${escapeHtml(b.date)} | ${escapeHtml(b.timeSlot)} — ${escapeHtml(b.governorate)}</div>
+                      ${b.customNotes ? `<div>💬 <strong>الاستفسار:</strong> ${escapeHtml(b.customNotes)}</div>` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                      ${b.status === 'confirmed' ? `
+                        <button type="button" id="btn-ret-start-${escapeHtml(b.reference)}" onclick="updateRetireeBookingStatus('${b.id}', 'in_progress')" class="btn btn-primary text-xs py-2 px-4">
+                          ▶️ بدء الجلسة الآن
+                        </button>
+                      ` : ''}
+                      <button type="button" id="btn-ret-complete-${escapeHtml(b.reference)}" onclick="updateRetireeBookingStatus('${b.id}', 'completed')" class="btn btn-success text-xs py-2 px-4">
+                        🌟 تحديد الجلسة كمكتملة
+                      </button>
+                      <button type="button" onclick="updateRetireeBookingStatus('${b.id}', 'cancelled')" class="btn btn-danger text-xs py-2 px-3">
+                        إلغاء طارئ
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </section>
+
+          <section>
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-3">📁 سجل الجلسات المكتملة والملغاة (${historyList.length})</h2>
+            <div class="space-y-3">
+              ${historyList.map(b => `
+                <div class="card bg-slate-50">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-xs" dir="ltr">${escapeHtml(b.reference)}</span>
+                      ${getStatusBadgeHtml(b.status)}
+                      <span class="font-bold text-sm text-slate-900">${escapeHtml(b.procedureTitle)}</span>
+                    </div>
+                    <div class="text-xs font-bold text-slate-700">
+                      إجمالي: ${formatCurrency(b.assistanceFee)} | صافي الخبير: <strong class="text-teal-800">${formatCurrency(b.retireeEarnings)}</strong>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
+
+        ${rTab === 'profile' ? `
+          <div class="card">
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-4">تحديث الملف الشخصي والأسعار</h2>
+            <p class="text-xs text-slate-600 m-0 mb-3">المجال المتخصص: <strong>${escapeHtml(getCategoryById(activeRet.categoryId).name)}</strong></p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label class="block text-sm font-bold mb-1">الاسم المعروض:</label>
+                <input id="ret-edit-name" type="text" value="${escapeHtml(activeRet.name)}" class="input-field" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1">الخبرة الوظيفية السابقة:</label>
+                <input id="ret-edit-role" type="text" value="${escapeHtml(activeRet.formerRole)}" class="input-field" readonly />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1">أتعاب المقابلة / المرافقة الحضورية (ج.م):</label>
+                <input id="ret-edit-price-inperson" type="number" min="0" value="${activeRet.priceInPerson}" class="input-field" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1">أتعاب الجلسة الأونلاين (ج.م):</label>
+                <input id="ret-edit-price-remote" type="number" min="0" value="${activeRet.priceRemote}" class="input-field" />
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="block text-sm font-bold mb-1">نبذة عن الخبرة:</label>
+              <textarea id="ret-edit-bio" rows="2" class="textarea-field">${escapeHtml(activeRet.bio)}</textarea>
+            </div>
+            <div class="mb-4">
+              <label class="block text-sm font-bold mb-1">نطاق التواجد والمناطق:</label>
+              <input id="ret-edit-districts" type="text" value="${escapeHtml(activeRet.districts)}" class="input-field" />
+            </div>
+            <button type="button" id="btn-save-retiree-profile" onclick="saveRetireeProfileChanges()" class="btn btn-primary">
+              💾 حفظ التعديلات
+            </button>
+          </div>
+        ` : ''}
+
+        ${rTab === 'availability' ? `
+          <div class="card">
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-4">إعدادات الإتاحة وأيام العمل</h2>
+            <div class="mb-4">
+              <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-slate-200 bg-slate-50">
+                <input
+                  id="ret-toggle-available"
+                  type="checkbox"
+                  ${activeRet.isAvailable ? 'checked' : ''}
+                  onchange="toggleRetireeAvailabilityStatus(this.checked)"
+                  class="w-5 h-5 accent-teal-700"
+                />
+                <span class="font-extrabold text-sm text-slate-900">
+                  الحساب متاح لاستقبال طلبات الجلسات الجديدة
+                </span>
+              </label>
+            </div>
+            <div class="mb-4">
+              <div class="text-sm font-bold mb-2">فترات العمل المتاحة يومياً:</div>
+              <div class="flex flex-wrap gap-2">
+                ${SLOT_OPTIONS.map(slot => {
+                  const hasSlot = (activeRet.timeSlots || []).includes(slot);
+                  return `<button type="button" onclick="toggleRetireeSlot('${slot}')" class="btn ${hasSlot ? 'btn-primary' : 'btn-secondary'} text-xs py-2 px-3">${hasSlot ? '✓ ' : ''}${slot}</button>`;
+                }).join('')}
+              </div>
+            </div>
+            <div class="mb-4">
+              <div class="text-sm font-bold mb-2">أيام العمل المتاحة أسبوعياً:</div>
+              <div class="flex flex-wrap gap-2">
+                ${['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'].map(day => {
+                  const hasDay = (activeRet.availableDays || []).includes(day);
+                  return `
+                    <button
+                      type="button"
+                      onclick="toggleRetireeDay('${day}')"
+                      class="btn ${hasDay ? 'btn-primary' : 'btn-secondary'} text-xs py-2 px-3"
+                    >
+                      ${hasDay ? '✓ ' : ''}${day}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function handleActiveRetireeSwitch(retId) {
+      state.ui.activeRetireeId = retId;
+      saveState();
+      renderApp();
+    }
+
+    const BOOKING_TRANSITIONS = { pending: ['confirmed', 'cancelled'], confirmed: ['in_progress', 'completed', 'cancelled'], in_progress: ['completed', 'cancelled'], completed: [], cancelled: [] };
+    const BOOKING_STATUS_LABELS = { pending: 'قيد الانتظار', confirmed: 'مؤكد', in_progress: 'جاري التنفيذ', completed: 'مكتمل', cancelled: 'ملغي' };
+    function changeBookingStatus(bk, newStatus) {
+      if (!(BOOKING_TRANSITIONS[bk.status] || []).includes(newStatus)) {
+        showToast('لا يمكن تغيير حالة الحجز من «' + (BOOKING_STATUS_LABELS[bk.status] || bk.status) + '» إلى «' + (BOOKING_STATUS_LABELS[newStatus] || newStatus) + '».', 'error');
+        renderApp();
+        return false;
+      }
+      bk.status = newStatus;
+      bk.statusUpdatedAt = getTodayISODate();
+      saveState();
+      return true;
+    }
+
+    function updateRetireeBookingStatus(bookingId, newStatus) {
+      const bk = state.bookings.find(b => b.id === bookingId);
+      if (!bk) return;
+      if (bk.retireeId !== state.ui.activeRetireeId) { showToast('هذا الحجز لا يخص الخبير الحالي.', 'error'); return; }
+      if (!changeBookingStatus(bk, newStatus)) return;
+      const statusMsg = newStatus === 'confirmed'
+        ? 'تم قبول الطلب وتأكيد الموعد بنجاح!'
+        : newStatus === 'in_progress'
+        ? 'تم تحديث حالة الجلسة إلى: جارية الآن.'
+        : newStatus === 'completed'
+        ? 'تم إتمام الجلسة بنجاح!'
+        : 'تم إلغاء / الاعتذار عن الطلب.';
+      showToast(statusMsg + ' (' + bk.reference + ')', newStatus === 'cancelled' ? 'warning' : 'success');
+      renderApp();
+    }
+
+    function saveRetireeProfileChanges() {
+      const ret = getRetireeById(state.ui.activeRetireeId);
+      if (!ret) return;
+      const name = (document.getElementById('ret-edit-name')?.value || '').trim();
+      const priceIn = Number(document.getElementById('ret-edit-price-inperson')?.value ?? ret.priceInPerson);
+      const priceRem = Number(document.getElementById('ret-edit-price-remote')?.value ?? ret.priceRemote);
+      const bio = (document.getElementById('ret-edit-bio')?.value || '').trim();
+      const districts = (document.getElementById('ret-edit-districts')?.value || '').trim();
+
+      if (priceIn < 0 || priceIn > 5000 || priceRem < 0 || priceRem > 3000) { showToast('السعر خارج الحدود المسموحة.', 'error'); return; }
+      if (name) ret.name = name;
+      ret.priceInPerson = priceIn;
+      ret.priceRemote = priceRem;
+      if (bio) ret.bio = bio;
+      if (districts) ret.districts = districts;
+
+      saveState();
+      showToast('تم حفظ بيانات ملف الخبير بنجاح.', 'success');
+      renderApp();
+    }
+
+    function toggleRetireeAvailabilityStatus(isAvail) {
+      const ret = getRetireeById(state.ui.activeRetireeId);
+      if (!ret) return;
+      ret.isAvailable = !!isAvail;
+      saveState();
+      showToast(ret.isAvailable ? 'تم تفعيل استقبال الطلبات لحسابك.' : 'تم إيقاف استقبال الطلبات مؤقتاً.', 'success');
+      renderApp();
+    }
+
+    const SLOT_OPTIONS = ['08:30 صباحاً - 11:30 صباحاً', '09:00 صباحاً - 12:00 ظهراً', '12:00 ظهراً - 02:30 عصراً'];
+    function retireeHasActiveBookings(ret, pred) {
+      return state.bookings.some(b => b.retireeId === ret.id && ['pending', 'confirmed', 'in_progress'].includes(b.status) && b.date >= getTodayISODate() && pred(b));
+    }
+    function toggleRetireeSlot(slot) {
+      const ret = getRetireeById(state.ui.activeRetireeId);
+      if (!ret) return;
+      ret.timeSlots = ret.timeSlots || [];
+      const idx = ret.timeSlots.indexOf(slot);
+      if (idx >= 0) {
+        if (retireeHasActiveBookings(ret, b => b.timeSlot === slot)) { showToast('لا يمكن إيقاف هذه الفترة: لديك حجوزات نشطة فيها.', 'error'); return; }
+        ret.timeSlots.splice(idx, 1);
+      } else {
+        ret.timeSlots.push(slot);
+        ret.timeSlots.sort((a, b) => SLOT_OPTIONS.indexOf(a) - SLOT_OPTIONS.indexOf(b));
+      }
+      saveState();
+      renderApp();
+    }
+
+    function toggleRetireeDay(day) {
+      const ret = getRetireeById(state.ui.activeRetireeId);
+      if (!ret) return;
+      const idx = ret.availableDays.indexOf(day);
+      if (idx >= 0 && retireeHasActiveBookings(ret, b => getArabicWeekdayForISODate(b.date) === day)) {
+        showToast('لا يمكن إيقاف يوم ' + day + ': لديك حجوزات نشطة فيه.', 'error');
+        return;
+      }
+      if (idx >= 0) {
+        ret.availableDays.splice(idx, 1);
+      } else {
+        ret.availableDays.push(day);
+      }
+      saveState();
+      renderApp();
+    }
+
+    // =========================================================================
+    // 15. ADMIN DASHBOARD (لوحة تحكم الإدارة)
+    // =========================================================================
+    function renderAdminDashboard() {
+      const m = computePlatformMetrics();
+      const aTab = state.ui.adminTab || 'overview';
+      const statusFilter = state.ui.adminBookingStatusFilter || 'all';
+      const govFilter = state.ui.adminBookingGovFilter || 'all';
+      const searchQ = (state.ui.adminBookingSearch || '').trim().toLowerCase();
+
+      const filteredBookings = state.bookings.filter(b => {
+        const matchStatus = statusFilter === 'all' || b.status === statusFilter;
+        const matchGov = govFilter === 'all' || b.governorate === govFilter;
+        const matchSearch = !searchQ ||
+          b.reference.toLowerCase().includes(searchQ) ||
+          b.customerName.toLowerCase().includes(searchQ) ||
+          b.retireeName.toLowerCase().includes(searchQ) ||
+          b.procedureTitle.toLowerCase().includes(searchQ);
+        return matchStatus && matchGov && matchSearch;
+      });
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="badge badge-teal mb-1">لوحة تحكم الإدارة والتشغيل (Admin)</span>
+            <h1 class="text-2xl font-extrabold text-slate-900 m-0">مركز إدارة منصة «${escapeHtml(state.brand.name)}»</h1>
+            <p class="text-xs text-slate-600 m-0">مؤشرات محسوبة من بيانات النموذج التجريبي المحفوظة محلياً.</p>
+          </div>
+        </div>
+
+        <div class="grid-cards grid-cards-2 grid-cards-4 mb-6" aria-label="مؤشرات الأداء الرئيسية">
+          <div class="card">
+            <div class="text-xs text-slate-500 font-bold">إجمالي الحجوزات (Total)</div>
+            <div id="admin-kpi-total" class="text-2xl font-extrabold text-slate-900 mt-1">${m.totalCount}</div>
+            <div class="text-xs text-slate-500 mt-1">مؤكد/جاري: ${m.confirmedCount}</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-slate-500 font-bold">حجوزات قيد الانتظار</div>
+            <div id="admin-kpi-pending" class="text-2xl font-extrabold text-amber-700 mt-1">${m.pendingCount}</div>
+            <div class="text-xs text-slate-500 mt-1">بانتظار قبول الخبير</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-slate-500 font-bold">حجوزات مكتملة</div>
+            <div id="admin-kpi-completed" class="text-2xl font-extrabold text-green-700 mt-1">${m.completedCount}</div>
+            <div class="text-xs text-slate-500 mt-1">ملغاة: <span id="admin-kpi-cancelled">${m.cancelledCount}</span></div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-slate-500 font-bold">إجمالي قيمة الجلسات النشطة والمكتملة</div>
+            <div id="admin-kpi-gbv" class="text-2xl font-extrabold text-teal-900 mt-1">${formatCurrency(m.grossBookingValue)}</div>
+            <div class="text-xs text-slate-500 mt-1">قيمة المكتمل: ${formatCurrency(m.completedGross)}</div>
+          </div>
+          <div class="card bg-teal-50/50 border-teal-200">
+            <div class="text-xs text-teal-800 font-bold">عمولات المنصة المتوقعة (${state.config.commissionRate}%)</div>
+            <div id="admin-kpi-commission" class="text-2xl font-extrabold text-teal-900 mt-1">${formatCurrency(m.platformCommissionRevenue)}</div>
+            <div class="text-xs text-green-800 font-bold mt-1">✔ عمولة محققة: ${formatCurrency(m.completedCommission)}</div>
+          </div>
+          <div class="card bg-teal-50/50 border-teal-200">
+            <div class="text-xs text-teal-800 font-bold">مستحقات الخبراء المتوقعة</div>
+            <div id="admin-kpi-retiree-earnings" class="text-2xl font-extrabold text-teal-900 mt-1">${formatCurrency(m.retireeEarningsTotal)}</div>
+            <div class="text-xs text-green-800 font-bold mt-1">✔ مستحقات محققة: ${formatCurrency(m.completedRetireeNet)}</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-slate-500 font-bold">طلبات انضمام خبراء للمراجعة</div>
+            <div id="admin-kpi-apps" class="text-2xl font-extrabold text-amber-800 mt-1">${m.pendingApplicationsCount}</div>
+            <div class="text-xs text-slate-500 mt-1">إجمالي الخبراء الفعالين: ${state.retirees.length}</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-slate-500 font-bold">شكاوى وطلبات دعم مفتوحة</div>
+            <div id="admin-kpi-complaints" class="text-2xl font-extrabold text-red-700 mt-1">${m.openComplaintsCount}</div>
+            <div class="text-xs text-slate-500 mt-1">إجمالي الشكاوى: ${state.complaints.length}</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-6" role="tablist">
+          <button type="button" id="admin-tab-overview" onclick="switchAdminTab('overview')" class="btn ${aTab === 'overview' ? 'btn-primary' : 'btn-secondary'} text-xs py-2 px-3.5">
+            📋 إدارة الحجوزات (${state.bookings.length})
+          </button>
+          <button type="button" id="admin-tab-pricing" onclick="switchAdminTab('pricing')" class="btn ${aTab === 'pricing' ? 'btn-primary' : 'btn-secondary'} text-xs py-2 px-3.5">
+            💰 إدارة الأسعار والعمولة
+          </button>
+          <button type="button" id="admin-tab-applications" onclick="switchAdminTab('applications')" class="btn ${aTab === 'applications' ? 'btn-primary' : 'btn-secondary'} text-xs py-2 px-3.5">
+            👨‍💼 طلبات انضمام الخبراء (${m.pendingApplicationsCount})
+          </button>
+          <button type="button" id="admin-tab-complaints" onclick="switchAdminTab('complaints')" class="btn ${aTab === 'complaints' ? 'btn-primary' : 'btn-secondary'} text-xs py-2 px-3.5">
+            🛟 شكاوى العملاء (${m.openComplaintsCount})
+          </button>
+          <button type="button" id="admin-tab-areas" onclick="switchAdminTab('areas')" class="btn ${aTab === 'areas' ? 'btn-primary' : 'btn-secondary'} text-xs py-2 px-3.5">
+            📍 المحافظات والهوية
+          </button>
+        </div>
+
+        ${aTab === 'overview' ? `
+          <div class="card mb-6">
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-4">إدارة وفلترة الحجوزات</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+              <div>
+                <label for="admin-filter-status" class="block text-xs font-bold mb-1">فلترة حسب الحالة:</label>
+                <select id="admin-filter-status" onchange="setAdminBookingFilter('status', this.value)" class="select-field text-sm py-1.5">
+                  <option value="all" ${statusFilter === 'all' ? 'selected' : ''}>كل الحالات (${state.bookings.length})</option>
+                  <option value="pending" ${statusFilter === 'pending' ? 'selected' : ''}>قيد الانتظار</option>
+                  <option value="confirmed" ${statusFilter === 'confirmed' ? 'selected' : ''}>مؤكد</option>
+                  <option value="in_progress" ${statusFilter === 'in_progress' ? 'selected' : ''}>جاري التنفيذ</option>
+                  <option value="completed" ${statusFilter === 'completed' ? 'selected' : ''}>مكتمل</option>
+                  <option value="cancelled" ${statusFilter === 'cancelled' ? 'selected' : ''}>ملغي</option>
+                </select>
+              </div>
+              <div>
+                <label for="admin-filter-gov" class="block text-xs font-bold mb-1">فلترة حسب المحافظة:</label>
+                <select id="admin-filter-gov" onchange="setAdminBookingFilter('gov', this.value)" class="select-field text-sm py-1.5">
+                  <option value="all" ${govFilter === 'all' ? 'selected' : ''}>كل المحافظات</option>
+                  ${state.governorates.map(g => `<option value="${escapeHtml(g.name)}" ${govFilter === g.name ? 'selected' : ''}>${escapeHtml(g.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="admin-filter-search" class="block text-xs font-bold mb-1">بحث بالرقم المرجعي أو الاسم:</label>
+                <input
+                  id="admin-filter-search"
+                  type="search"
+                  value="${escapeHtml(state.ui.adminBookingSearch)}"
+                  oninput="setAdminBookingFilter('search', this.value)"
+                  placeholder="ابحث بـ SND-2026 أو اسم العميل أو الخبير..."
+                  class="input-field text-sm py-1.5"
+                />
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>المرجع</th>
+                    <th>العميل</th>
+                    <th>المجال والاستفسار</th>
+                    <th>الخبير</th>
+                    <th>التكلفة / العمولة / الصافي</th>
+                    <th>الحالة</th>
+                    <th>تحكم الإدارة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filteredBookings.map(b => `
+                    <tr id="admin-booking-row-${escapeHtml(b.reference)}">
+                      <td class="font-extrabold text-xs" dir="ltr">${escapeHtml(b.reference)}</td>
+                      <td>
+                        <div class="font-bold text-sm">${escapeHtml(b.customerName)}</div>
+                        <div class="text-xs text-slate-500" dir="ltr">${escapeHtml(b.customerPhone)}</div>
+                      </td>
+                      <td>
+                        <div class="font-bold text-xs">${escapeHtml(b.procedureTitle)}</div>
+                        <div class="text-xs text-slate-500">${escapeHtml(b.customNotes || '')} • ${escapeHtml(b.governorate)} (${escapeHtml(b.date)})</div>
+                      </td>
+                      <td class="text-xs font-bold">${escapeHtml(b.retireeName)}</td>
+                      <td class="text-xs">
+                        <div>إجمالي: <strong>${formatCurrency(b.assistanceFee)}</strong></div>
+                        <div class="text-teal-800">عمولة (${b.commissionRate}%): <strong>${formatCurrency(b.commissionAmount)}</strong></div>
+                        <div class="text-slate-600">صافي الخبير: <strong>${formatCurrency(b.retireeEarnings)}</strong></div>
+                      </td>
+                      <td>${getStatusBadgeHtml(b.status)}</td>
+                      <td>
+                        <select
+                          aria-label="تغيير حالة الحجز ${escapeHtml(b.reference)}"
+                          onchange="adminUpdateBookingStatus('${b.id}', this.value)"
+                          class="select-field text-xs py-1 px-2 min-h-[36px]"
+                        >
+                          ${[b.status].concat(BOOKING_TRANSITIONS[b.status] || []).map(s => `<option value="${s}" ${s === b.status ? 'selected' : ''}>${BOOKING_STATUS_LABELS[s]}</option>`).join('')}
+                        </select>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+
+        ${aTab === 'pricing' ? `
+          <div class="card mb-6 border-2 border-teal-700/30">
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-2">⚙️ إعداد نسبة عمولة المنصة (%)</h2>
+            <div class="flex flex-wrap items-end gap-3">
+              <div class="w-48">
+                <label for="admin-commission-input" class="block text-xs font-bold mb-1">نسبة عمولة المنصة (%):</label>
+                <input
+                  id="admin-commission-input"
+                  type="number"
+                  min="0"
+                  max="50"
+                  step="1"
+                  value="${state.config.commissionRate}"
+                  class="input-field"
+                />
+              </div>
+              <button type="button" id="btn-save-commission" onclick="adminSaveCommissionRate()" class="btn btn-primary">
+                حفظ وتطبيق نسبة العمولة
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-4">إدارة الأسعار الاسترشادية للمجالات</h2>
+            <div class="space-y-4">
+              ${state.procedures.map(p => {
+                const cat = getCategoryById(p.categoryId);
+                return `
+                  <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <div>
+                        <span class="badge badge-teal text-xs">${cat.icon} ${escapeHtml(cat.name)}</span>
+                        <strong class="text-sm text-slate-900 mr-2">${escapeHtml(p.title)}</strong>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                      <div>
+                        <label class="block text-xs font-bold mb-1">سعر المقابلة الحضورية (ج.م):</label>
+                        <input id="proc-price-in-${p.id}" type="number" min="0" value="${p.indicativePriceInPerson}" class="input-field text-sm py-1.5" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold mb-1">سعر الجلسة الأونلاين (ج.م):</label>
+                        <input id="proc-price-rem-${p.id}" type="number" min="0" value="${p.indicativePriceRemote}" class="input-field text-sm py-1.5" />
+                      </div>
+                      <div>
+                        <button type="button" id="btn-save-proc-${p.id}" onclick="adminSaveProcedurePricing('${p.id}')" class="btn btn-primary w-full text-xs py-2.5">
+                          💾 حفظ تسعير المجال
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${aTab === 'applications' ? `
+          <div class="card">
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-3">طلبات انضمام الخبراء</h2>
+            <div class="space-y-3">
+              ${state.retireeApplications.map(app => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      <strong class="text-base text-slate-900">${escapeHtml(app.name)} (${app.age} سنة)</strong>
+                      <span class="badge ${app.status === 'pending_review' ? 'badge-amber' : app.status === 'approved' ? 'badge-green' : 'badge-red'}">
+                        ${app.status === 'pending_review' ? 'بانتظار المراجعة' : app.status === 'approved' ? 'تم الاعتماد' : 'مرفوض'}
+                      </span>
+                    </div>
+                    <div class="text-xs text-slate-700">💼 ${escapeHtml(app.formerRole)} • خبرة ${app.yearsExp} سنة • 📍 ${escapeHtml(app.governorate)}</div>
+                    <div class="text-xs font-bold text-teal-800 mt-1">المجال: ${escapeHtml(getCategoryById(app.categoryId || (app.categories||[])[0])?.name || 'غير محدد')}</div>
+                  </div>
+                  ${app.status === 'pending_review' ? `
+                    <div class="flex gap-2">
+                      <button type="button" onclick="adminReviewApplication('${app.id}', 'approved')" class="btn btn-success text-xs py-2 px-3">
+                        ✓ اعتماد وإضافة للمنصة
+                      </button>
+                      <button type="button" onclick="adminReviewApplication('${app.id}', 'rejected')" class="btn btn-danger text-xs py-2 px-3">
+                        ✕ رفض
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${aTab === 'complaints' ? `
+          <div class="card">
+            <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-3">شكاوى وطلبات دعم العملاء</h2>
+            <div class="space-y-3">
+              ${state.complaints.map(c => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div>
+                      <span class="badge ${c.status === 'resolved' ? 'badge-green' : 'badge-red'}">
+                        ${c.status === 'resolved' ? '✓ تم الحل' : 'مفتوحة للمراجعة'}
+                      </span>
+                      <strong class="text-sm mr-2">${escapeHtml(c.subject)}</strong>
+                      <span class="text-xs text-slate-500">(${escapeHtml(c.bookingRef)})</span>
+                    </div>
+                    <div class="text-xs text-slate-600">${escapeHtml(c.customerName)} — ${escapeHtml(c.customerPhone)}</div>
+                  </div>
+                  <p class="text-xs text-slate-700 m-0 mb-3">${escapeHtml(c.details)}</p>
+                  <div class="flex flex-wrap gap-2">
+                    ${c.status !== 'resolved' ? `
+                      <button type="button" onclick="adminResolveComplaint('${c.id}')" class="btn btn-success text-xs py-1.5 px-3">
+                        ✓ تحديد كـ «تم الحل»
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${aTab === 'areas' ? `
+          <div class="grid-cards grid-cards-2">
+            <div class="card">
+              <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-3">📍 إدارة المحافظات ومناطق الخدمة</h2>
+              <div class="space-y-2 mb-4">
+                ${state.governorates.map(g => `
+                  <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50">
+                    <div>
+                      <div class="font-bold text-sm">${escapeHtml(g.name)}</div>
+                      <div class="text-xs text-slate-500">${escapeHtml(g.areas)}</div>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="adminToggleGovernorate('${g.id}')"
+                      class="btn ${g.active ? 'btn-primary' : 'btn-secondary'} text-xs py-1.5 px-3"
+                    >
+                      ${g.active ? '✓ مفعّلة' : 'غير مفعّلة'}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="text-lg font-extrabold text-slate-900 m-0 mb-3">🏷️ إعدادات الهوية</h2>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold mb-1">اسم المنصة:</label>
+                  <input id="admin-brand-name" type="text" value="${escapeHtml(state.brand.name)}" class="input-field" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">الشعار النصي:</label>
+                  <input id="admin-brand-tagline" type="text" value="${escapeHtml(state.brand.tagline)}" class="input-field" />
+                </div>
+                <button type="button" onclick="adminSaveBrandSettings()" class="btn btn-primary text-sm">
+                  حفظ إعدادات الهوية
+                </button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function setAdminBookingFilter(type, val) {
+      if (type === 'status') state.ui.adminBookingStatusFilter = val;
+      if (type === 'gov') state.ui.adminBookingGovFilter = val;
+      if (type === 'search') state.ui.adminBookingSearch = val;
+      saveState();
+      renderApp();
+      if (type === 'search') {
+        const input = document.getElementById('admin-filter-search');
+        if (input) {
+          input.focus();
+          try { input.setSelectionRange(val.length, val.length); } catch (e) {}
+        }
+      }
+    }
+
+    function adminUpdateBookingStatus(bookingId, newStatus) {
+      const bk = state.bookings.find(b => b.id === bookingId);
+      if (!bk) return;
+      if (!changeBookingStatus(bk, newStatus)) return;
+      showToast('تم تحديث حالة الحجز ' + bk.reference + ' إلى: ' + BOOKING_STATUS_LABELS[newStatus], 'success');
+      renderApp();
+    }
+
+    function adminSaveCommissionRate() {
+      const rawVal = (document.getElementById('admin-commission-input')?.value || '').trim();
+      const val = Number(rawVal);
+      if (rawVal === '' || isNaN(val) || val < 0 || val > 50) {
+        showToast('يرجى إدخال نسبة عمولة صحيحة بين 0% و 50%.', 'error');
+        return;
+      }
+      state.config.commissionRate = val;
+      state.bookings.forEach(b => {
+        if (b.status === 'completed' || b.status === 'cancelled') return;
+        const fin = calculateFinancialsForFee(b.assistanceFee, val);
+        b.commissionRate = fin.commissionRate;
+        b.commissionAmount = fin.commissionAmount;
+        b.retireeEarnings = fin.retireeEarnings;
+      });
+      saveState();
+      showToast('تم تحديث نسبة عمولة المنصة إلى ' + val + '%.', 'success');
+      renderApp();
+    }
+
+    function adminSaveProcedurePricing(procId) {
+      const proc = getProcedureById(procId);
+      if (!proc) return;
+      const inPersonVal = Number(document.getElementById('proc-price-in-' + procId)?.value ?? proc.indicativePriceInPerson);
+      const remoteVal = Number(document.getElementById('proc-price-rem-' + procId)?.value ?? proc.indicativePriceRemote);
+
+      if (inPersonVal >= 0) proc.indicativePriceInPerson = inPersonVal;
+      if (remoteVal >= 0) proc.indicativePriceRemote = remoteVal;
+
+      saveState();
+      showToast('تم تحديث تسعير المجال بنجاح.', 'success');
+      renderApp();
+    }
+
+    function adminReviewApplication(appId, decision) {
+      const app = state.retireeApplications.find(a => a.id === appId);
+      if (!app || app.status !== 'pending_review') return;
+      app.status = decision;
+      if (decision === 'approved') {
+        state.retirees.push({
+          id: 'ret-' + Date.now(),
+          name: app.name,
+          age: app.age,
+          formerRole: app.formerRole,
+          yearsExp: app.yearsExp,
+          bio: 'خبير متقاعد بخبرة ' + app.yearsExp + ' سنة لمساعدتك وتوجيهك في هذا المجال.',
+          categoryId: app.categoryId || (app.categories||[])[0] || 'cat-civil',
+          categories: [app.categoryId || (app.categories||[])[0] || 'cat-civil'],
+          governorates: [app.governorate],
+          districts: app.governorate,
+          priceInPerson: app.proposedInPersonFee || 250,
+          priceRemote: app.proposedRemoteFee || 100,
+          rating: null,
+          reviewsCount: 0,
+          completedCount: 0,
+          availableDays: ['الأحد', 'الإثنين', 'الأربعاء'],
+          timeSlots: ['09:00 صباحاً - 12:00 ظهراً'],
+          isAvailable: true,
+          sampleBadge: 'خبير مضاف'
+        });
+        showToast('تم اعتماد الخبير ' + app.name + ' وإضافته لقائمة الخبراء الفعالين!', 'success');
+      } else {
+        showToast('تم رفض طلب الانضمام.', 'warning');
+      }
+      saveState();
+      renderApp();
+    }
+
+    function adminResolveComplaint(cmpId) {
+      const cmp = state.complaints.find(c => c.id === cmpId);
+      if (!cmp) return;
+      cmp.status = 'resolved';
+      saveState();
+      showToast('تم تحديث حالة الشكوى إلى «تم الحل».', 'success');
+      renderApp();
+    }
+
+    function adminToggleGovernorate(govId) {
+      const g = state.governorates.find(x => x.id === govId);
+      if (!g) return;
+      g.active = !g.active;
+      saveState();
+      showToast('تم تحديث حالة محافظة ' + g.name + '.', 'success');
+      renderApp();
+    }
+
+    function adminSaveBrandSettings() {
+      const name = (document.getElementById('admin-brand-name')?.value || '').trim();
+      const tagline = (document.getElementById('admin-brand-tagline')?.value || '').trim();
+      if (name) state.brand.name = name;
+      if (tagline) state.brand.tagline = tagline;
+      saveState();
+      showToast('تم تحديث إعدادات الهوية بنجاح.', 'success');
+      renderApp();
+    }
+
+    // =========================================================================
+    // 16. MAIN RENDER LOOP
+    // =========================================================================
+    function renderApp() {
+      const brandIds = ['banner-brand-name', 'header-brand-name', 'footer-brand-name'];
+      brandIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = state.brand.name;
+      });
+      const taglineIds = ['header-brand-tagline', 'footer-brand-tagline'];
+      taglineIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = state.brand.tagline;
+      });
+
+      const roleNotice = document.getElementById('role-demo-notice');
+      if (roleNotice) roleNotice.style.display = (state.ui.role && state.ui.role !== 'customer') ? 'block' : 'none';
+
+      const role = state.ui.role || 'customer';
+      const roleCustomerBtn = document.getElementById('role-tab-customer');
+      const roleRetireeBtn = document.getElementById('role-tab-retiree');
+      const roleAdminBtn = document.getElementById('role-tab-admin');
+
+      if (roleCustomerBtn) {
+        roleCustomerBtn.className = 'px-3 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer border-0 ' +
+          (role === 'customer' ? 'bg-teal-700 text-white' : 'bg-transparent text-slate-700');
+      }
+      if (roleRetireeBtn) {
+        roleRetireeBtn.className = 'px-3 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer border-0 ' +
+          (role === 'retiree' ? 'bg-teal-700 text-white' : 'bg-transparent text-slate-700');
+      }
+      if (roleAdminBtn) {
+        roleAdminBtn.className = 'px-3 py-1.5 rounded-lg text-sm font-bold transition cursor-pointer border-0 ' +
+          (role === 'admin' ? 'bg-teal-700 text-white' : 'bg-transparent text-slate-700');
+      }
+
+      const pendingRetireeCount = (state.bookings || []).filter(b => b.status === 'pending').length;
+      const pendingBadge = document.getElementById('nav-retiree-pending-badge');
+      if (pendingBadge) pendingBadge.textContent = pendingRetireeCount;
+
+      const custCountEl = document.getElementById('cust-bookings-count');
+      if (custCountEl) custCountEl.textContent = (state.bookings || []).length;
+
+      const custSubnav = document.getElementById('customer-subnav');
+      if (custSubnav) {
+        custSubnav.style.display = role === 'customer' ? 'block' : 'none';
+      }
+
+      const cTab = state.ui.customerTab || 'home';
+      ['home', 'services', 'retirees', 'booking', 'dashboard', 'legal'].forEach(t => {
+        const btn = document.getElementById('cust-nav-' + t);
+        if (btn) {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold cursor-pointer border-0 ' +
+            (cTab === t ? 'bg-teal-700 text-white' : 'bg-transparent text-slate-700');
+        }
+      });
+
+      const mainEl = document.getElementById('app-main');
+      if (!mainEl) return;
+
+      if (role === 'customer') {
+        mainEl.innerHTML = renderCustomerView();
+      } else if (role === 'retiree') {
+        mainEl.innerHTML = renderRetireePortal();
+      } else if (role === 'admin') {
+        mainEl.innerHTML = renderAdminDashboard();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
